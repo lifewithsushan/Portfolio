@@ -7,7 +7,7 @@ import { fadeUp } from "@/hooks/useTextReveal";
 
 export function Services() {
   return (
-    <section id="services" className="px-6 sm:px-8 py-28 relative overflow-hidden">
+    <section id="services" className="px-6 sm:px-8 py-20 sm:py-24 relative overflow-hidden">
       <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full bg-[var(--primary)]/2 blur-[120px] pointer-events-none" />
       <div className="mx-auto max-w-7xl">
         <motion.div
@@ -44,7 +44,7 @@ export function Services() {
                     <Icon size={20} />
                   </div>
                   <h3 className="text-lg font-semibold">{service.title}</h3>
-                  <p className="mt-2 text-[14px] leading-6 text-[var(--text)]/50">{service.description}</p>
+                  <p className="mt-2 text-[14px] leading-6 text-[var(--text)]/70">{service.description}</p>
                   <ul className="mt-4 space-y-2 flex-1">
                     {service.features.map((f) => (
                       <li key={f} className="text-[13px] text-[var(--muted)] flex items-start gap-2">
@@ -57,7 +57,7 @@ export function Services() {
                     <FlipButton
                       href="#contact"
                       front={
-                        <span className="inline-flex items-center gap-2 text-sm text-[var(--muted)] group-hover:text-[var(--text)] transition">
+                        <span className="inline-flex items-center gap-2 text-sm text-[var(--text)]/75 group-hover:text-[var(--text)] transition">
                           Get started
                         </span>
                       }

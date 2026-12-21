@@ -14,7 +14,7 @@ type ContactProps = {
 
 export function Contact({ formData, formStatus, onSubmit, onFieldChange }: ContactProps) {
   return (
-    <section id="contact" className="px-6 sm:px-8 py-28 relative overflow-hidden">
+    <section id="contact" className="px-6 sm:px-8 py-20 sm:py-24 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[var(--primary)]/[0.02] to-transparent pointer-events-none" />
       <div className="mx-auto max-w-7xl relative z-10">
         <motion.div
@@ -98,7 +98,7 @@ export function Contact({ formData, formStatus, onSubmit, onFieldChange }: Conta
                   value={formData.name}
                   onChange={(e) => onFieldChange("name", e.target.value)}
                   placeholder="Your name"
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-5 py-4 text-[15px] text-[var(--text)] outline-none transition focus:border-[var(--border)] placeholder:text-[var(--text)]/20 focus:ring-1 focus:ring-[var(--primary)]/20"
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-5 py-4 text-[15px] text-[var(--text)] outline-none transition placeholder:text-[var(--text)]/40 focus:border-[var(--primary)]/50 focus:ring-1 focus:ring-[var(--primary)]/30"
                 />
                 <label className="sr-only" htmlFor="contact-email">Email address</label>
                 <input
@@ -110,7 +110,7 @@ export function Contact({ formData, formStatus, onSubmit, onFieldChange }: Conta
                   value={formData.email}
                   onChange={(e) => onFieldChange("email", e.target.value)}
                   placeholder="your@email.com"
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-5 py-4 text-[15px] text-[var(--text)] outline-none transition focus:border-[var(--border)] placeholder:text-[var(--text)]/20 focus:ring-1 focus:ring-[var(--primary)]/20"
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-5 py-4 text-[15px] text-[var(--text)] outline-none transition placeholder:text-[var(--text)]/40 focus:border-[var(--primary)]/50 focus:ring-1 focus:ring-[var(--primary)]/30"
                 />
               </div>
               <label className="sr-only" htmlFor="contact-message">Project details</label>
@@ -122,12 +122,13 @@ export function Contact({ formData, formStatus, onSubmit, onFieldChange }: Conta
                 value={formData.message}
                 onChange={(e) => onFieldChange("message", e.target.value)}
                 placeholder="Tell me about your project."
-                className="w-full rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-5 py-4 text-[15px] text-[var(--text)] outline-none transition focus:border-[var(--border)] placeholder:text-[var(--text)]/20 focus:ring-1 focus:ring-[var(--primary)]/20 resize-none"
+                className="w-full rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-5 py-4 text-[15px] text-[var(--text)] outline-none transition placeholder:text-[var(--text)]/40 focus:border-[var(--primary)]/50 focus:ring-1 focus:ring-[var(--primary)]/30 resize-none"
               />
               <div className="flex items-center justify-between gap-4">
-                <p className="text-sm text-[var(--text)]/25">I&rsquo;ll respond within 24h</p>
+                <p className="text-sm text-[var(--text)]/55">I&rsquo;ll respond within 24h</p>
                 <FlipButton
                   type="submit"
+                  disabled={formStatus === "sending"}
                   front={
                     <span className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-[#0a0a0a]">
                       {formStatus === "sending" ? "Sending…" : "Send"}

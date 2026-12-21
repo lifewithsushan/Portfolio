@@ -24,7 +24,7 @@ export function Footer() {
             <a href="#home" className="text-xs font-medium tracking-[0.2em] uppercase text-[var(--muted)]">
               <span className="text-[var(--primary)]">SK</span> / Nepal
             </a>
-            <p className="mt-4 text-[15px] text-[var(--text)]/35 max-w-xs leading-7">
+            <p className="mt-4 text-[15px] text-[var(--text)]/60 max-w-xs leading-7">
               Full Stack Developer &amp; AI/ML Engineer crafting intelligent digital experiences.
             </p>
             <div className="mt-6 flex gap-3">
@@ -104,7 +104,7 @@ export function Footer() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3, duration: 0.5 }}
-          className="mt-14 pt-8 border-t border-[var(--border)] text-center text-xs text-[var(--text)]/25"
+          className="mt-14 pt-8 border-t border-[var(--border)] text-center text-xs text-[var(--text)]/45"
         >
           &copy; {new Date().getFullYear()} Sushan KC Khatri. All rights reserved.
         </motion.div>

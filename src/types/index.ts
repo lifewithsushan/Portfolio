@@ -18,6 +18,8 @@ export type Project = {
   imageHeight: number;
   challenge: string;
   result: string;
+  repoUrl?: string;
+  liveUrl?: string;
 };
 
 export type InfoCard = {
@@ -110,6 +112,8 @@ export type BlogPost = {
   date: string;
   summary: string;
   tags: string[];
+  readTime?: string;
+  content?: string[];
   url?: string;
 };
 

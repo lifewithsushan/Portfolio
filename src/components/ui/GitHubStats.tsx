@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { FiGitBranch, FiStar, FiCode, FiExternalLink } from "react-icons/fi";
+import { SectionDivider } from "@/components/ui/SectionDivider";
 import { staggerContainer, staggerItem } from "@/hooks/useAnimateInView";
 import { fadeUp } from "@/hooks/useTextReveal";
 import type { GitHubRepo } from "@/types";
@@ -33,7 +34,9 @@ export function GitHubStats() {
   if (repos.length === 0) return null;
 
   return (
-    <section id="github" className="px-6 sm:px-8 py-28 relative overflow-hidden">
+    <>
+      <SectionDivider />
+      <section id="github" className="px-6 sm:px-8 py-20 sm:py-24 relative overflow-hidden">
       <div className="absolute top-0 left-0 w-[400px] h-[400px] rounded-full bg-[var(--primary)]/2 blur-[120px] pointer-events-none" />
       <div className="mx-auto max-w-7xl">
         <motion.div
@@ -106,5 +109,6 @@ export function GitHubStats() {
         </motion.div>
       </div>
     </section>
+    </>
   );
 }

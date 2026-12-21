@@ -74,7 +74,7 @@ export function Hero() {
                 href="https://github.com/lifewithsushan"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3.5 py-1.5 text-[11px] font-medium text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--border)] transition"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3.5 py-1.5 text-[11px] font-medium text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--primary)]/35 transition"
               >
                 <FiGithub size={12} />
                 GitHub
@@ -83,7 +83,7 @@ export function Hero() {
                 href="https://www.linkedin.com/in/sushan-kc-khatri-93948a2b8"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3.5 py-1.5 text-[11px] font-medium text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--border)] transition"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3.5 py-1.5 text-[11px] font-medium text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--primary)]/35 transition"
               >
                 <FiLinkedin size={12} />
                 LinkedIn
@@ -91,7 +91,7 @@ export function Hero() {
 
             </motion.div>
 
-            <motion.h1 variants={staggerItem} className="text-[clamp(2.5rem,10vw,8rem)] leading-[0.9] tracking-[-0.04em] font-bold name-float">
+            <motion.h1 variants={staggerItem} className="text-[clamp(2.5rem,10vw,8rem)] leading-[0.9] tracking-[-0.04em] font-bold">
               {headingWords.map((word, i) => (
                 <motion.span
                   key={word}
@@ -102,6 +102,7 @@ export function Hero() {
                   style={{ perspective: "800px" }}
                 >
                   {i === 2 ? <span className="name-shimmer">{word}</span> : word}
+                  {i < headingWords.length - 1 && <span className="sr-only"> </span>}
                 </motion.span>
               ))}
             </motion.h1>
@@ -109,7 +110,7 @@ export function Hero() {
             <motion.div
               variants={staggerItem}
               ref={typeRef}
-              className="mt-5 sm:mt-6 max-w-xl text-sm sm:text-base leading-7 sm:leading-8 text-[var(--text)]/45 min-h-[2.5rem] sm:min-h-[3rem]"
+              className="mt-5 sm:mt-6 max-w-xl text-sm sm:text-base leading-7 sm:leading-8 text-[var(--text)]/70 min-h-[4.5rem] sm:min-h-[4rem]"
             >
               {displayed}
               <span className="inline-block w-[2px] h-[1em] bg-[var(--primary)] ml-0.5 animate-pulse align-middle" />
@@ -133,7 +134,7 @@ export function Hero() {
               <FlipButton
                 href="#contact"
                 front={
-                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-5 sm:px-7 py-2.5 sm:py-3.5 text-xs sm:text-sm font-medium text-[var(--text)]/70">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-5 sm:px-7 py-2.5 sm:py-3.5 text-xs sm:text-sm font-medium text-[var(--text)]/85">
                     Hire Me
                   </span>
                 }
@@ -147,7 +148,7 @@ export function Hero() {
 
             <motion.div
               variants={staggerItem}
-              className="mt-10 sm:mt-14 flex items-center gap-2.5 text-[10px] sm:text-xs text-[var(--text)]/35"
+              className="mt-10 sm:mt-14 flex items-center gap-2.5 text-[10px] sm:text-xs text-[var(--text)]/60"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--primary)] opacity-75" />
@@ -165,13 +166,13 @@ export function Hero() {
         transition={{ delay: 2.5, duration: 0.8 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
       >
-        <span className="text-[9px] uppercase tracking-[0.2em] text-[var(--text)]/20">
+        <span className="text-[9px] uppercase tracking-[0.2em] text-[var(--text)]/45">
           Scroll
         </span>
         <motion.span
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          className="text-[var(--text)]/20"
+          className="text-[var(--text)]/45"
         >
           <FiChevronDown size={14} />
         </motion.span>

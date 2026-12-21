@@ -1,6 +1,9 @@
-import { FiShare2 } from "react-icons/fi";
+import { useState } from "react";
+import { FiCheck, FiShare2 } from "react-icons/fi";
 
 export function ShareButton() {
+  const [copied, setCopied] = useState(false);
+
   const share = async () => {
     if (navigator.share) {
       try {
@@ -9,19 +12,29 @@ export function ShareButton() {
           text: "Full Stack Developer & AI/ML Engineer",
           url: window.location.href,
         });
-      } catch {}
-    } else {
+        return;
+      } catch {
+        // User cancelled or share failed; fall back to clipboard only if share wasn't aborted
+      }
+    }
+    try {
       await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard unavailable
     }
   };
 
   return (
     <button
+      type="button"
       onClick={share}
-      className="fixed bottom-6 left-20 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card-bg)]/80 backdrop-blur-md text-[var(--muted)] shadow-lg transition hover:border-[var(--primary)]/30 hover:text-[var(--primary)]"
-      title="Share portfolio"
+      aria-label={copied ? "Portfolio link copied" : "Share portfolio"}
+      className="fixed bottom-4 left-[4.25rem] sm:bottom-6 sm:left-20 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-control)] backdrop-blur-md text-[var(--muted)] shadow-lg transition hover:border-[var(--primary)]/40 hover:text-[var(--primary)]"
+      title={copied ? "Link copied!" : "Share portfolio"}
     >
-      <FiShare2 size={16} />
+      {copied ? <FiCheck size={16} className="text-[var(--primary)]" /> : <FiShare2 size={16} />}
     </button>
   );
 }

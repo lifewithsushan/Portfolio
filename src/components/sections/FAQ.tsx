@@ -31,7 +31,7 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="px-6 sm:px-8 py-28 relative overflow-hidden">
+    <section id="faq" className="px-6 sm:px-8 py-20 sm:py-24 relative overflow-hidden">
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-[var(--card-bg)] blur-[120px] pointer-events-none" />
       <div className="mx-auto max-w-3xl relative z-10">
         <motion.div
@@ -90,7 +90,7 @@ export function FAQ() {
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.3, ease: "easeInOut" }}
-                    className="overflow-hidden mt-4 text-[15px] text-[var(--text)]/45 leading-7 max-w-xl"
+                    className="overflow-hidden mt-4 text-[15px] text-[var(--text)]/70 leading-7 max-w-xl"
                   >
                     {faq.a}
                   </motion.p>

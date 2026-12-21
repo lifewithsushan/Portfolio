@@ -26,7 +26,7 @@ export const skills: (Skill & { color: string; icon: React.ComponentType<{ size?
   { name: "PostgreSQL", level: 84, category: "Database", icon: SiPostgresql, color: "#4169E1" },
   { name: "MySQL", level: 82, category: "Database", icon: SiMysql, color: "#4479A1" },
   { name: "Pandas", level: 93, category: "Analytics", icon: SiPandas, color: "#E70488" },
-  { name: "NumPy", level: 88, category: "Analytics", icon: SiNumpy, color: "#013243" },
+  { name: "NumPy", level: 88, category: "Analytics", icon: SiNumpy, color: "#4DABCF" },
   { name: "Data Visualization", level: 90, category: "Storytelling", icon: FiBarChart2, color: "#d4a853" },
   { name: "REST API", level: 92, category: "Architecture", icon: FiGrid, color: "#d4a853" },
   { name: "JWT Authentication", level: 87, category: "Security", icon: SiJsonwebtokens, color: "#d4a853" },

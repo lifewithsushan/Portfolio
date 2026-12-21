@@ -16,8 +16,17 @@ const process = [
 
 const topSkills = [...skills].sort((a, b) => b.level - a.level).slice(0, 6);
 
+const floatingBadgePositions: React.CSSProperties[] = [
+  { top: "6%", right: "-6%" },
+  { top: "32%", right: "-8%" },
+  { top: "58%", right: "-6%" },
+  { bottom: "10%", left: "-6%" },
+  { bottom: "36%", left: "-8%" },
+  { bottom: "62%", left: "-6%" },
+];
+
 function StatItem({ end, suffix, label }: { end: number; suffix: string; label: string }) {
-  const { ref, display } = useCountUp({ end, duration: 2000, suffix });
+  const { ref, display } = useCountUp({ end, duration: 1600, suffix });
   return (
     <div ref={ref} className="text-center">
       <span className="text-[clamp(1.5rem,4vw,2.5rem)] font-bold text-[var(--primary)]">
@@ -34,13 +43,13 @@ function ProcessBar({ step, title, label, pct }: { step: string; title: string; 
     <div ref={ref}>
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-4">
-          <span className="text-sm font-mono text-[var(--text)]/30">{step}</span>
+          <span className="text-sm font-mono text-[var(--text)]/55">{step}</span>
           <div>
             <p className="text-[15px] font-medium">{title}</p>
             <p className="text-xs text-[var(--muted)] mt-0.5">{label}</p>
           </div>
         </div>
-        <span className="text-sm text-[var(--text)]/30">{pct}%</span>
+        <span className="text-sm text-[var(--text)]/55">{pct}%</span>
       </div>
       <div className="skill-bar">
         <div className="skill-bar-fill" style={{ width: filled ? `${pct}%` : "0%" }} />
@@ -51,7 +60,7 @@ function ProcessBar({ step, title, label, pct }: { step: string; title: string; 
 
 export function About() {
   return (
-    <section id="about" className="px-6 sm:px-8 py-28 relative overflow-hidden">
+    <section id="about" className="px-6 sm:px-8 py-20 sm:py-24 relative overflow-hidden">
       <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[var(--primary)]/3 blur-[120px] pointer-events-none" />
       <div className="mx-auto max-w-7xl relative z-10">
         <div className="grid gap-16 lg:grid-cols-[1fr_1.2fr] lg:items-start">
@@ -62,7 +71,7 @@ export function About() {
             transition={{ duration: 0.6 }}
             className="relative"
           >
-            <div className="relative w-full max-w-[400px] mx-auto">
+            <div className="relative w-full max-w-[380px] mx-auto">
               <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-[var(--primary)]/15 to-transparent blur-md" />
               <div className="absolute -inset-2 rounded-3xl border border-[var(--primary)]/10" />
               <motion.div
@@ -70,7 +79,7 @@ export function About() {
                 initial={{ clipPath: "inset(0 100% 0 0)" }}
                 whileInView={{ clipPath: "inset(0 0% 0 0)" }}
                 viewport={{ once: true }}
-                transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
+                transition={{ duration: 0.9, ease: [0.25, 0.1, 0.25, 1] }}
               >
                 <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg)]/60 to-transparent z-10" />
                 <img
@@ -84,35 +93,37 @@ export function About() {
                 />
               </motion.div>
 
-              {topSkills.map((skill, i) => {
-                const positions = [
-                  { top: "5%", right: "-10%" },
-                  { top: "30%", right: "-15%" },
-                  { top: "55%", right: "-10%" },
-                  { bottom: "10%", left: "-10%" },
-                  { bottom: "35%", left: "-15%" },
-                  { bottom: "60%", left: "-10%" },
-                ];
-                return (
-                  <motion.div
-                    key={skill.name}
-                    className="absolute z-20 rounded-xl border border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-xl px-3 py-2 shadow-xl"
-                    style={positions[i] as React.CSSProperties}
-                    initial={{ opacity: 0, scale: 0 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.3 + i * 0.08, duration: 0.3, type: "spring" }}
-                    whileHover={{ scale: 1.1, borderColor: "rgba(212,168,83,0.3)" }}
-                  >
-                    <span className="text-xs font-medium whitespace-nowrap">{skill.name}</span>
-                    <span className="text-[11px] text-[var(--primary)] ml-1.5">{skill.level}%</span>
-                  </motion.div>
-                );
-              })}
+              {topSkills.map((skill, i) => (
+                <motion.div
+                  key={skill.name}
+                  className="hidden md:block absolute z-20 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] backdrop-blur-xl px-3 py-2 shadow-xl"
+                  style={floatingBadgePositions[i]}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.25 + i * 0.06, duration: 0.3 }}
+                  whileHover={{ scale: 1.06, borderColor: "rgba(212,168,83,0.4)" }}
+                >
+                  <span className="text-xs font-medium whitespace-nowrap text-[var(--text)]">{skill.name}</span>
+                  <span className="text-[11px] text-[var(--primary)] ml-1.5">{skill.level}%</span>
+                </motion.div>
+              ))}
+            </div>
+
+            <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-2 max-w-[380px] mx-auto md:hidden">
+              {topSkills.map((skill) => (
+                <div
+                  key={skill.name}
+                  className="flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-3 py-2"
+                >
+                  <span className="text-xs font-medium text-[var(--text)] truncate">{skill.name}</span>
+                  <span className="text-[11px] text-[var(--primary)] ml-1.5 shrink-0">{skill.level}%</span>
+                </div>
+              ))}
             </div>
 
             <motion.div
-              className="mt-10 flex justify-center"
+              className="mt-8 sm:mt-10 flex justify-center"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
@@ -120,7 +131,7 @@ export function About() {
               <FlipButton
                 href="#contact"
                 front={
-                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-6 py-3 text-sm font-medium text-[var(--text)]/70">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-6 py-3 text-sm font-medium text-[var(--text)]/85">
                     Work With Me
                     <FiArrowRight />
                   </span>
@@ -140,7 +151,6 @@ export function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.15 }}
           >
-
             <motion.h2
               className="text-[clamp(2rem,5.5vw,4rem)] mt-4 leading-tight relative inline-block"
               initial="hidden"
@@ -161,7 +171,7 @@ export function About() {
               />
             </motion.h2>
             <motion.p
-              className="mt-6 text-[15px] sm:text-base leading-8 text-[var(--text)]/45 max-w-lg"
+              className="mt-6 text-[15px] sm:text-base leading-8 text-[var(--text)]/70 max-w-lg"
               initial="hidden"
               whileInView="show"
               viewport={{ once: true }}
@@ -221,7 +231,7 @@ export function About() {
                       initial={{ opacity: 0, x: -10 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
-                      transition={{ delay: i * 0.12, duration: 0.5 }}
+                      transition={{ delay: i * 0.1, duration: 0.45 }}
                       className="relative pl-9"
                     >
                       <motion.div
@@ -229,11 +239,11 @@ export function About() {
                         initial={{ scale: 0 }}
                         whileInView={{ scale: 1 }}
                         viewport={{ once: true }}
-                        transition={{ delay: i * 0.12 + 0.15, type: "spring" }}
+                        transition={{ delay: i * 0.1 + 0.1, type: "spring" }}
                       >
                         <div className="w-2 h-2 rounded-full bg-[var(--primary)]" />
                       </motion.div>
-                      <span className="text-xs font-mono text-[var(--primary)]/60 font-medium">{j.year}</span>
+                      <span className="text-xs font-mono text-[var(--primary)]/85 font-medium">{j.year}</span>
                       <p className="text-[15px] font-medium mt-1">{j.title}</p>
                       <p className="text-sm text-[var(--muted)] mt-1.5 leading-6">{j.text}</p>
                     </motion.div>

@@ -6,7 +6,7 @@ import { fadeUp } from "@/hooks/useTextReveal";
 
 export function Testimonials() {
   return (
-    <section id="testimonials" className="px-6 sm:px-8 py-28 relative overflow-hidden">
+    <section id="testimonials" className="px-6 sm:px-8 py-20 sm:py-24 relative overflow-hidden">
       <div className="absolute top-1/3 right-0 w-[400px] h-[400px] rounded-full bg-[var(--primary)]/2 blur-[120px] pointer-events-none" />
       <div className="mx-auto max-w-7xl">
         <motion.div
@@ -45,7 +45,7 @@ export function Testimonials() {
                   <FiStar key={i} size={14} className="fill-[var(--primary)] text-[var(--primary)]" />
                 ))}
               </div>
-              <p className="text-[15px] leading-7 text-[var(--text)]/70">&ldquo;{item.text}&rdquo;</p>
+              <p className="text-[15px] leading-7 text-[var(--text)]/80">&ldquo;{item.text}&rdquo;</p>
               <div className="mt-5 flex items-center gap-3 border-t border-[var(--border)] pt-4">
                 <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--primary)]/10 text-[13px] font-semibold text-[var(--primary)]">
                   {item.name.charAt(0)}

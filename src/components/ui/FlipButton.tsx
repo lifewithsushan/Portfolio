@@ -8,12 +8,24 @@ type FlipButtonProps = {
   className?: string;
   download?: boolean;
   type?: "button" | "submit" | "reset";
+  disabled?: boolean;
 };
 
-export function FlipButton({ front, back, href, onClick, className = "", download, type }: FlipButtonProps) {
+export function FlipButton({
+  front,
+  back,
+  href,
+  onClick,
+  className = "",
+  download,
+  type,
+  disabled = false,
+}: FlipButtonProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
+  const outerLayoutClass = className.includes("w-full") ? "block w-full" : "inline-block";
 
   const onMouseMove = (e: React.MouseEvent) => {
+    if (disabled) return;
     const el = wrapRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -29,7 +41,7 @@ export function FlipButton({ front, back, href, onClick, className = "", downloa
   const content = (
     <div
       ref={wrapRef}
-      className={`flip-btn group relative inline-flex cursor-pointer transition-transform duration-200 ease-out ${className}`}
+      className={`flip-btn group relative inline-flex transition-transform duration-200 ease-out ${disabled ? "opacity-60 cursor-not-allowed pointer-events-none" : "cursor-pointer"} ${className}`}
       style={{ perspective: "600px", transformStyle: "preserve-3d" }}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
@@ -39,6 +51,7 @@ export function FlipButton({ front, back, href, onClick, className = "", downloa
           {front}
         </div>
         <div
+          aria-hidden="true"
           className="flip-btn-back absolute inset-0 flex items-center justify-center"
           style={{ backfaceVisibility: "hidden", transform: "rotateX(180deg)" }}
         >
@@ -52,7 +65,9 @@ export function FlipButton({ front, back, href, onClick, className = "", downloa
     return (
       <a
         href={href}
+        onClick={onClick}
         download={download}
+        className={outerLayoutClass}
         target={href.startsWith("http") ? "_blank" : undefined}
         rel={href.startsWith("http") ? "noreferrer" : undefined}
       >
@@ -61,5 +76,14 @@ export function FlipButton({ front, back, href, onClick, className = "", downloa
     );
   }
 
-  return <button type={type || "button"} onClick={onClick}>{content}</button>;
+  return (
+    <button
+      type={type || "button"}
+      onClick={onClick}
+      disabled={disabled}
+      className={outerLayoutClass}
+    >
+      {content}
+    </button>
+  );
 }

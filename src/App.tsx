@@ -1,5 +1,4 @@
-import { useState, useEffect } from "react";
-import { AnimatePresence } from "framer-motion";
+import { useState } from "react";
 import { Navbar } from "@/components/ui/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
@@ -15,7 +14,6 @@ import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/ui/Footer";
 import { Chatbot } from "@/components/chatbot/Chatbot";
 import { CursorFollower } from "@/components/ui/CursorFollower";
-import { Particles } from "@/components/ui/Particles";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { SectionDivider } from "@/components/ui/SectionDivider";
 import { BackToTop } from "@/components/ui/BackToTop";
@@ -25,14 +23,8 @@ import { ThreeBackground } from "@/components/ui/ThreeBackground";
 import { useForm } from "@/hooks/useForm";
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { formData, formStatus, handleSubmit, updateField } = useForm();
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setLoading(false), 800);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   return (
     <div className="relative min-h-screen overflow-x-hidden">
@@ -42,13 +34,6 @@ export default function App() {
       >
         Skip to main content
       </a>
-      <AnimatePresence>
-        {loading && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--bg)]">
-            <div className="h-8 w-8 animate-pulse rounded-full bg-[var(--primary)]" />
-          </div>
-        )}
-      </AnimatePresence>
 
       <Navbar
         mobileMenuOpen={mobileMenuOpen}
@@ -80,7 +65,6 @@ export default function App() {
         <Testimonials />
         <SectionDivider />
         <Blog />
-        <SectionDivider />
         <GitHubStats />
         <SectionDivider />
         <FAQ />
@@ -94,7 +78,6 @@ export default function App() {
       </main>
 
       <ThreeBackground />
-      <Particles />
       <ScrollProgress />
       <BackToTop />
       <ShareButton />

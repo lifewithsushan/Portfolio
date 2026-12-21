@@ -14,16 +14,17 @@ export function Lightbox({ src, alt, open, onClose }: LightboxProps) {
     if (!open) return;
     const handler = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", handler);
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", handler);
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevOverflow;
     };
   }, [open, onClose]);
 
   return (
     <AnimatePresence>
-      {open && (
+      {open && src && (
         <motion.div
           role="dialog"
           aria-modal="true"
@@ -31,6 +32,7 @@ export function Lightbox({ src, alt, open, onClose }: LightboxProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
           onClick={onClose}
           className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
         >

@@ -72,6 +72,7 @@ export const projects: Project[] = [
     imageHeight: 740,
     challenge: projectChallenges[2],
     result: projectResults[2],
+    repoUrl: "https://github.com/lifewithsushan/Banking-system-using-python",
   },
   {
     title: "Full Stack Ecommerce Platform",

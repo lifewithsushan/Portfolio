@@ -8,7 +8,7 @@ import { fadeUp } from "@/hooks/useTextReveal";
 
 export function Certifications() {
   return (
-    <section id="certifications" className="px-6 sm:px-8 py-28 relative overflow-hidden">
+    <section id="certifications" className="px-6 sm:px-8 py-20 sm:py-24 relative overflow-hidden">
       <div className="absolute top-1/4 right-0 w-[350px] h-[350px] rounded-full bg-[var(--primary)]/2 blur-[100px] pointer-events-none" />
       <div className="mx-auto max-w-7xl relative z-10">
         <motion.div
@@ -74,7 +74,7 @@ export function Certifications() {
                     </div>
                     <div>
                       <p className="text-[15px] font-medium">{item.title}</p>
-                      <p className="text-xs text-[var(--muted)] mt-0.5">{item.text.slice(0, 60)}...</p>
+                      <p className="text-xs text-[var(--muted)] mt-1 leading-relaxed">{item.text}</p>
                     </div>
                   </div>
                 </TiltCard>

@@ -8,13 +8,15 @@ services:
     envVars:
       - key: GEMINI_API_KEY
         sync: false
-      - key: EMAIL_USER
-        sync: false
-      - key: EMAIL_PASS
+      - key: SENDGRID_API_KEY
         sync: false
       - key: OWNER_EMAIL
         value: mail@sushankckhatri.com.np
       - key: TWILIO_ACCOUNT_SID
         sync: false
       - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_WHATSAPP_NUMBER
+        sync: false
+      - key: OWNER_WHATSAPP
         sync: false

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiMenu, FiX } from "react-icons/fi";
 import { navLinks } from "@/data/navigation";
@@ -10,6 +11,15 @@ type NavbarProps = {
 };
 
 export function Navbar({ mobileMenuOpen, onToggleMobile, onMobileClose }: NavbarProps) {
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onMobileClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen, onMobileClose]);
+
   return (
     <motion.header
       initial={{ y: -20, opacity: 0 }}
@@ -33,11 +43,11 @@ export function Navbar({ mobileMenuOpen, onToggleMobile, onMobileClose }: Navbar
             </div>
             <div className="hidden sm:block">
               <div className="flex items-center gap-1.5">
-                <span className="text-[11px] lg:text-xs font-medium tracking-wide text-[var(--text)]/80 group-hover:text-[var(--text)] transition-colors duration-300">
+                <span className="text-[11px] lg:text-xs font-medium tracking-wide text-[var(--text)]/85 group-hover:text-[var(--text)] transition-colors duration-300">
                   Sushan KC Khatri
                 </span>
-                <span className="hidden lg:inline h-3 w-px bg-[var(--border)]" />
-                <span className="hidden lg:inline text-[10px] font-medium tracking-[0.15em] uppercase text-[var(--muted)] group-hover:text-[var(--text)]/60 transition-colors duration-300">
+                <span className="hidden xl:inline h-3 w-px bg-[var(--border)]" />
+                <span className="hidden xl:inline text-[10px] font-medium tracking-[0.15em] uppercase text-[var(--muted)] group-hover:text-[var(--text)]/75 transition-colors duration-300">
                   Nepal
                 </span>
               </div>
@@ -45,56 +55,57 @@ export function Navbar({ mobileMenuOpen, onToggleMobile, onMobileClose }: Navbar
           </div>
         </motion.a>
 
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1 lg:gap-1.5">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1.5">
           {navLinks.map((link, i) => (
             <motion.div
               key={link.href}
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 + i * 0.05, duration: 0.4 }}
+              transition={{ delay: 0.1 + i * 0.04, duration: 0.4 }}
               className="relative"
               style={{ perspective: "600px" }}
             >
               <a
                 href={link.href}
-                className="flip-nav-link group relative block cursor-pointer px-3 py-1.5 rounded-lg hover:bg-[var(--card-bg)] transition-colors duration-300"
+                className="flip-nav-link group relative block cursor-pointer px-2.5 xl:px-3 py-1.5 rounded-lg hover:bg-[var(--card-bg)] transition-colors duration-300"
               >
                 <span
                   className="flip-inner relative block transition-transform duration-500"
                   style={{ transformStyle: "preserve-3d" }}
                 >
                   <span
-                    className="flex items-center text-[13px] lg:text-sm text-[var(--text)]/50 group-hover:text-[var(--text)]/80 transition-colors duration-300"
+                    className="flex items-center text-[13px] xl:text-sm text-[var(--text)]/70 group-hover:text-[var(--text)] transition-colors duration-300"
                     style={{ backfaceVisibility: "hidden" }}
                   >
                     {link.label}
                   </span>
                   <span
-                    className="absolute inset-0 flex items-center text-[13px] lg:text-sm text-[var(--primary)]"
+                    aria-hidden="true"
+                    className="absolute inset-0 flex items-center text-[13px] xl:text-sm text-[var(--primary)]"
                     style={{ backfaceVisibility: "hidden", transform: "rotateX(180deg)" }}
                   >
                     {link.label}
                   </span>
                 </span>
-                <span className="absolute -bottom-0.5 left-3 right-3 h-px bg-[var(--primary)] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+                <span className="absolute -bottom-0.5 left-2.5 right-2.5 xl:left-3 xl:right-3 h-px bg-[var(--primary)] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
               </a>
             </motion.div>
           ))}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.4, duration: 0.3 }}
+            transition={{ delay: 0.35, duration: 0.3 }}
             className="ml-2"
           >
             <FlipButton
               href="#contact"
               front={
-                <span className="inline-flex rounded-full bg-white px-4 lg:px-5 py-1.5 lg:py-2 text-[12px] lg:text-sm font-medium text-[#0a0a0a] whitespace-nowrap">
+                <span className="inline-flex rounded-full bg-white px-4 xl:px-5 py-1.5 xl:py-2 text-[12px] xl:text-sm font-medium text-[#0a0a0a] whitespace-nowrap">
                   Start Project
                 </span>
               }
               back={
-                <span className="inline-flex rounded-full border border-[var(--border)] px-4 lg:px-5 py-1.5 lg:py-2 text-[12px] lg:text-sm font-medium text-[var(--text)] whitespace-nowrap">
+                <span className="inline-flex rounded-full border border-[var(--border)] px-4 xl:px-5 py-1.5 xl:py-2 text-[12px] xl:text-sm font-medium text-[var(--text)] whitespace-nowrap">
                   Let&rsquo;s Talk
                 </span>
               }
@@ -103,16 +114,16 @@ export function Navbar({ mobileMenuOpen, onToggleMobile, onMobileClose }: Navbar
         </nav>
 
         <motion.button
-            type="button"
-            className="md:hidden inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] hover:border-[var(--primary)]/30 hover:text-[var(--primary)] transition-all duration-300"
-            onClick={onToggleMobile}
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-navigation"
-            whileTap={{ scale: 0.9 }}
-          >
-            {mobileMenuOpen ? <FiX size={15} /> : <FiMenu size={15} />}
-          </motion.button>
+          type="button"
+          className="lg:hidden inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] hover:border-[var(--primary)]/30 hover:text-[var(--primary)] transition-all duration-300"
+          onClick={onToggleMobile}
+          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-navigation"
+          whileTap={{ scale: 0.9 }}
+        >
+          {mobileMenuOpen ? <FiX size={15} /> : <FiMenu size={15} />}
+        </motion.button>
       </div>
 
       <AnimatePresence>
@@ -123,7 +134,7 @@ export function Navbar({ mobileMenuOpen, onToggleMobile, onMobileClose }: Navbar
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="mx-auto mt-2 sm:mt-3 max-w-sm overflow-hidden rounded-2xl nav-glass p-4 sm:p-5 md:hidden"
+            className="mx-auto mt-2 sm:mt-3 max-w-sm overflow-hidden rounded-2xl nav-glass p-4 sm:p-5 lg:hidden"
           >
             <div className="grid gap-1">
               {navLinks.map((link, i) => (
@@ -133,8 +144,8 @@ export function Navbar({ mobileMenuOpen, onToggleMobile, onMobileClose }: Navbar
                   onClick={onMobileClose}
                   initial={{ opacity: 0, x: -8 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.04 }}
-                  className="relative rounded-xl px-4 py-3 text-sm text-[var(--text)]/60 transition hover:bg-[var(--card-bg)] hover:text-[var(--text)] hover:pl-6 duration-300 before:absolute before:left-0 before:top-3 before:bottom-3 before:w-0.5 before:bg-[var(--primary)] before:scale-y-0 hover:before:scale-y-100 before:transition-transform before:duration-300"
+                  transition={{ delay: i * 0.03 }}
+                  className="relative rounded-xl px-4 py-3 text-sm text-[var(--text)]/75 transition hover:bg-[var(--card-bg)] hover:text-[var(--text)] hover:pl-6 duration-300 before:absolute before:left-0 before:top-3 before:bottom-3 before:w-0.5 before:bg-[var(--primary)] before:scale-y-0 hover:before:scale-y-100 before:transition-transform before:duration-300"
                 >
                   {link.label}
                 </motion.a>
@@ -142,6 +153,8 @@ export function Navbar({ mobileMenuOpen, onToggleMobile, onMobileClose }: Navbar
               <div className="mt-2">
                 <FlipButton
                   href="#contact"
+                  onClick={onMobileClose}
+                  className="w-full"
                   front={
                     <span className="block w-full rounded-xl bg-white px-4 py-3 text-center text-sm font-medium text-[#0a0a0a]">
                       Start Project
