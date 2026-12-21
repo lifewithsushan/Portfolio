@@ -24,7 +24,15 @@ import { useForm } from "@/hooks/useForm";
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { formData, formStatus, handleSubmit, updateField, prefillInquiry } = useForm();
+  const {
+    formData,
+    formStatus,
+    autoReplySent,
+    submittedEmail,
+    handleSubmit,
+    updateField,
+    prefillInquiry,
+  } = useForm();
 
   return (
     <div className="relative min-h-screen overflow-x-hidden">
@@ -80,6 +88,8 @@ export default function App() {
         <Contact
           formData={formData}
           formStatus={formStatus}
+          autoReplySent={autoReplySent}
+          submittedEmail={submittedEmail}
           onSubmit={handleSubmit}
           onFieldChange={updateField}
         />

@@ -1,7 +1,6 @@
 import { type KeyboardEvent, useState, useRef, useEffect } from "react";
-import { FiMail, FiMessageSquare, FiSend, FiX } from "react-icons/fi";
-import { SiViber, SiWhatsapp } from "react-icons/si";
-import { buildWhatsAppUrl, CONTACT_INFO } from "@/data/contact";
+import { FiMessageSquare, FiSend, FiX } from "react-icons/fi";
+import { CONTACT_INFO } from "@/data/contact";
 
 type Message = {
   from: "bot" | "user";
@@ -28,10 +27,10 @@ function getLocalFallbackReply(message: string): string {
   if (/experience|teach|arniko|sales|job|career/i.test(m)) {
     return "Sushan is a Full Stack Developer & AI/ML Engineer who teaches Python at Arniko International Academy and previously handled technical sales at The IT Company.";
   }
-  if (/contact|reach|email|phone|whatsapp|viber|hire/i.test(m)) {
-    return `You can reach Sushan at ${CONTACT_INFO.email} or message him on WhatsApp / Viber at ${CONTACT_INFO.phoneDisplay} using the quick buttons below.`;
+  if (/contact|reach|email|phone|whatsapp|viber|linkedin|github|hire/i.test(m)) {
+    return `You can reach Sushan at ${CONTACT_INFO.email} or on WhatsApp / Viber at ${CONTACT_INFO.phoneDisplay} in the Contact section below.`;
   }
-  return `Ask me about Sushan's skills, projects, experience, or connect directly via WhatsApp, Viber, or email (${CONTACT_INFO.email}).`;
+  return `Ask me about Sushan's skills, projects, experience, or reach him via ${CONTACT_INFO.email} or the Contact section.`;
 }
 
 function TypingDots() {
@@ -112,7 +111,7 @@ export function Chatbot() {
             </button>
           </div>
 
-          <div className="max-h-[min(320px,45dvh)] space-y-3 overflow-y-auto px-5 py-4">
+          <div className="max-h-[min(320px,50dvh)] space-y-3 overflow-y-auto px-5 py-4">
             {messages.map((msg, i) => (
               <div
                 key={i}
@@ -147,36 +146,7 @@ export function Chatbot() {
             <div ref={bottomRef} />
           </div>
 
-          <div className="border-t border-[var(--border)] px-4 pt-3 pb-4 space-y-3">
-            <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--muted)]">
-              <span>Direct connect:</span>
-              <div className="flex items-center gap-2">
-                <a
-                  href={buildWhatsAppUrl("Hi Sushan, I saw your portfolio and would like to connect!")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-2.5 py-1 text-[11px] text-[var(--text)]/85 hover:border-[var(--primary)]/40 hover:text-[var(--primary)] transition"
-                >
-                  <SiWhatsapp size={11} />
-                  WhatsApp
-                </a>
-                <a
-                  href={CONTACT_INFO.viberHref}
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-2.5 py-1 text-[11px] text-[var(--text)]/85 hover:border-[var(--primary)]/40 hover:text-[var(--primary)] transition"
-                >
-                  <SiViber size={11} />
-                  Viber
-                </a>
-                <a
-                  href={`mailto:${CONTACT_INFO.email}`}
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-2.5 py-1 text-[11px] text-[var(--text)]/85 hover:border-[var(--primary)]/40 hover:text-[var(--primary)] transition"
-                >
-                  <FiMail size={11} />
-                  Email
-                </a>
-              </div>
-            </div>
-
+          <div className="border-t border-[var(--border)] p-4">
             <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-1.5 focus-within:border-[var(--primary)]/40">
               <input
                 value={input}

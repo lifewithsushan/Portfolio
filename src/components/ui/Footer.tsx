@@ -103,24 +103,6 @@ export function Footer() {
                   {CONTACT_INFO.phoneDisplay}
                 </a>
               </p>
-              <div className="flex items-center gap-4 pt-1 text-sm">
-                <a
-                  href={buildWhatsAppUrl("Hi Sushan, I'd like to connect!")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[var(--primary)] hover:underline"
-                >
-                  <SiWhatsapp size={14} />
-                  WhatsApp
-                </a>
-                <a
-                  href={CONTACT_INFO.viberHref}
-                  className="inline-flex items-center gap-1.5 text-[var(--primary)] hover:underline"
-                >
-                  <SiViber size={14} />
-                  Viber
-                </a>
-              </div>
             </div>
           </motion.div>
         </motion.div>

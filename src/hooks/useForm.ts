@@ -9,6 +9,8 @@ export function useForm() {
     message: "",
   });
   const [formStatus, setFormStatus] = useState<FormStatus>("idle");
+  const [autoReplySent, setAutoReplySent] = useState(false);
+  const [submittedEmail, setSubmittedEmail] = useState("");
   const resetTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -25,8 +27,10 @@ export function useForm() {
     }
     resetTimerRef.current = window.setTimeout(() => {
       setFormStatus("idle");
+      setAutoReplySent(false);
+      setSubmittedEmail("");
       resetTimerRef.current = null;
-    }, 5000);
+    }, 6000);
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -45,9 +49,12 @@ export function useForm() {
     }
 
     setFormStatus("sending");
+    setAutoReplySent(false);
     try {
-      await sendContactForm(trimmed);
+      const result = await sendContactForm(trimmed);
       setFormStatus("sent");
+      setAutoReplySent(Boolean(result.autoReplySent));
+      setSubmittedEmail(trimmed.email);
       setFormData({ name: "", email: "", message: "" });
     } catch {
       setFormStatus("error");
@@ -69,5 +76,13 @@ export function useForm() {
     }, 350);
   };
 
-  return { formData, formStatus, handleSubmit, updateField, prefillInquiry };
+  return {
+    formData,
+    formStatus,
+    autoReplySent,
+    submittedEmail,
+    handleSubmit,
+    updateField,
+    prefillInquiry,
+  };
 }

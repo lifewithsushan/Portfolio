@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { FiArrowRight, FiChevronDown, FiCode, FiCpu, FiDatabase, FiGithub, FiLinkedin } from "react-icons/fi";
+import { CONTACT_INFO } from "@/data/contact";
 import { FlipButton } from "@/components/ui/FlipButton";
 import { useTypewriter } from "@/hooks/useTypewriter";
 import { staggerContainer, staggerItem } from "@/hooks/useAnimateInView";
@@ -71,18 +72,18 @@ export function Hero() {
                 </span>
               ))}
               <a
-                href="https://github.com/lifewithsushan"
+                href={CONTACT_INFO.githubUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3.5 py-1.5 text-[11px] font-medium text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--primary)]/35 transition"
               >
                 <FiGithub size={12} />
                 GitHub
               </a>
               <a
-                href="https://www.linkedin.com/in/sushan-kc-khatri-93948a2b8"
+                href={CONTACT_INFO.linkedinUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3.5 py-1.5 text-[11px] font-medium text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--primary)]/35 transition"
               >
                 <FiLinkedin size={12} />

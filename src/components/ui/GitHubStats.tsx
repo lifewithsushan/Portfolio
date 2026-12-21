@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { FiGitBranch, FiStar, FiCode, FiExternalLink } from "react-icons/fi";
+import { CONTACT_INFO } from "@/data/contact";
 import { SectionDivider } from "@/components/ui/SectionDivider";
 import { staggerContainer, staggerItem } from "@/hooks/useAnimateInView";
 import { fadeUp } from "@/hooks/useTextReveal";
@@ -55,7 +56,7 @@ export function GitHubStats() {
               transition={{ delay: 0.6, duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
             />
           </h2>
-          <div className="mt-4 flex items-center gap-6 text-sm text-[var(--muted)]">
+          <div className="mt-4 flex flex-wrap items-center gap-6 text-sm text-[var(--muted)]">
             <span className="inline-flex items-center gap-1.5">
               <FiStar size={14} className="text-[var(--primary)]" />
               {totalStars} stars
@@ -64,6 +65,14 @@ export function GitHubStats() {
               <FiGitBranch size={14} className="text-[var(--primary)]" />
               {repos.length} repos
             </span>
+            <a
+              href={CONTACT_INFO.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[var(--primary)] hover:underline"
+            >
+              View GitHub Profile <FiExternalLink size={13} />
+            </a>
           </div>
         </motion.div>
 

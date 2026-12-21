@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiArrowRight, FiCheck, FiCopy, FiMail, FiSend } from "react-icons/fi";
-import { SiViber, SiWhatsapp } from "react-icons/si";
 import type { FormData, FormStatus } from "@/types";
 import {
   buildMailtoUrl,
-  buildWhatsAppUrl,
   CONTACT_INFO,
   contactCards,
 } from "@/data/contact";
@@ -16,6 +14,8 @@ import { fadeUp } from "@/hooks/useTextReveal";
 type ContactProps = {
   formData: FormData;
   formStatus: FormStatus;
+  autoReplySent?: boolean;
+  submittedEmail?: string;
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   onFieldChange: (field: keyof FormData, value: string) => void;
 };
@@ -29,7 +29,14 @@ function buildInquiryText(formData: FormData) {
   return lines.join("\n");
 }
 
-export function Contact({ formData, formStatus, onSubmit, onFieldChange }: ContactProps) {
+export function Contact({
+  formData,
+  formStatus,
+  autoReplySent = false,
+  submittedEmail = "",
+  onSubmit,
+  onFieldChange,
+}: ContactProps) {
   const [copiedLabel, setCopiedLabel] = useState<string | null>(null);
 
   const copyValue = async (label: string, text: string) => {
@@ -42,7 +49,6 @@ export function Contact({ formData, formStatus, onSubmit, onFieldChange }: Conta
     }
   };
 
-  const whatsappInquiryUrl = buildWhatsAppUrl(buildInquiryText(formData));
   const mailtoInquiryUrl = buildMailtoUrl(
     formData.name.trim() ? `Portfolio inquiry from ${formData.name.trim()}` : "Portfolio Inquiry",
     buildInquiryText(formData)
@@ -144,7 +150,7 @@ export function Contact({ formData, formStatus, onSubmit, onFieldChange }: Conta
 
             <motion.div variants={staggerItem}>
               <p className="text-xs uppercase tracking-wider text-[var(--muted)] mb-3">
-                Direct Messaging &amp; Socials
+                Connect
               </p>
               <div className="grid grid-cols-2 gap-3">
                 {instantChannels.map((channel) => {
@@ -222,41 +228,25 @@ export function Contact({ formData, formStatus, onSubmit, onFieldChange }: Conta
                 className="w-full rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-5 py-4 text-[15px] text-[var(--text)] outline-none transition placeholder:text-[var(--text)]/40 focus:border-[var(--primary)]/50 focus:ring-1 focus:ring-[var(--primary)]/30 resize-none"
               />
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <p className="text-sm text-[var(--text)]/55">I&rsquo;ll respond within 24h</p>
-                <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href={whatsappInquiryUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-5 py-3 text-sm font-medium text-[var(--text)]/85 transition hover:border-[var(--primary)]/40 hover:text-[var(--primary)]"
-                  >
-                    <SiWhatsapp size={15} />
-                    WhatsApp
-                  </a>
-                  <a
-                    href={CONTACT_INFO.viberHref}
-                    className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-5 py-3 text-sm font-medium text-[var(--text)]/85 transition hover:border-[var(--primary)]/40 hover:text-[var(--primary)]"
-                  >
-                    <SiViber size={15} />
-                    Viber
-                  </a>
-                  <FlipButton
-                    type="submit"
-                    disabled={formStatus === "sending"}
-                    front={
-                      <span className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-[#0a0a0a]">
-                        {formStatus === "sending" ? "Sending…" : "Send"}
-                        <FiSend size={14} />
-                      </span>
-                    }
-                    back={
-                      <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-6 py-3 text-sm font-medium text-[var(--text)]">
-                        <FiArrowRight />
-                        Submit
-                      </span>
-                    }
-                  />
-                </div>
+                <p className="text-sm text-[var(--text)]/55">
+                  I&rsquo;ll respond within 24h &middot; instant confirmation email sent on submit
+                </p>
+                <FlipButton
+                  type="submit"
+                  disabled={formStatus === "sending"}
+                  front={
+                    <span className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-[#0a0a0a]">
+                      {formStatus === "sending" ? "Sending…" : "Send"}
+                      <FiSend size={14} />
+                    </span>
+                  }
+                  back={
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-6 py-3 text-sm font-medium text-[var(--text)]">
+                      <FiArrowRight />
+                      Submit
+                    </span>
+                  }
+                />
               </div>
             </form>
 
@@ -275,37 +265,23 @@ export function Contact({ formData, formStatus, onSubmit, onFieldChange }: Conta
                   }`}
                 >
                   {formStatus === "sent" ? (
-                    <p>Thanks! I&rsquo;ll get back to you within 24 hours.</p>
+                    <p>
+                      {autoReplySent && submittedEmail
+                        ? `Thanks! Your message was sent and an automatic confirmation reply was emailed to ${submittedEmail}.`
+                        : "Thanks! I’ll get back to you within 24 hours."}
+                    </p>
                   ) : (
-                    <div className="space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
                       <p>
-                        Email server delivery is currently unavailable. You can send your message instantly via WhatsApp, Viber, or your email app:
+                        Mail server delivery is unavailable right now. You can send it via your email app or connect on WhatsApp / Viber.
                       </p>
-                      <div className="flex flex-wrap gap-2.5">
-                        <a
-                          href={whatsappInquiryUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--primary)]/35 bg-[var(--primary)]/10 px-3.5 py-1.5 text-xs font-medium text-[var(--primary)] hover:bg-[var(--primary)]/20 transition"
-                        >
-                          <SiWhatsapp size={13} />
-                          Send via WhatsApp
-                        </a>
-                        <a
-                          href={CONTACT_INFO.viberHref}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3.5 py-1.5 text-xs font-medium text-[var(--text)] hover:border-[var(--primary)]/40 transition"
-                        >
-                          <SiViber size={13} />
-                          Chat on Viber
-                        </a>
-                        <a
-                          href={mailtoInquiryUrl}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3.5 py-1.5 text-xs font-medium text-[var(--text)] hover:border-[var(--primary)]/40 transition"
-                        >
-                          <FiMail size={13} />
-                          Open Email App
-                        </a>
-                      </div>
+                      <a
+                        href={mailtoInquiryUrl}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3.5 py-1.5 text-xs font-medium text-[var(--text)] hover:border-[var(--primary)]/40 transition"
+                      >
+                        <FiMail size={13} />
+                        Open Email App
+                      </a>
                     </div>
                   )}
                 </motion.div>
