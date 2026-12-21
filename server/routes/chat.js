@@ -80,7 +80,7 @@ function getFallbackReply(message) {
   }
 
   if (/contact|reach|email|phone|call|whatsapp|viber|telegram|get in touch|hire|freelance|collab|opportunity|job/i.test(m)) {
-    return "You can reach Sushan via email at mail@sushankckhatri.com.np or call him at 9769364562. He's open to freelance projects, startup collaborations, and full-time opportunities!";
+    return "You can reach Sushan via email at mail@sushankckhatri.com.np, or message/call him on WhatsApp or Viber at +977 9769364562. He's open to freelance projects, startup collaborations, and full-time opportunities!";
   }
 
   if (/location|based|live|where|satdobato|lalitpur|nepal|address|city|country/i.test(m)) {

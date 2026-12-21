@@ -59,5 +59,15 @@ export function useForm() {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
-  return { formData, formStatus, handleSubmit, updateField };
+  const prefillInquiry = (message: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      message: prev.message.trim() ? prev.message : message,
+    }));
+    window.setTimeout(() => {
+      document.getElementById("contact-name")?.focus();
+    }, 350);
+  };
+
+  return { formData, formStatus, handleSubmit, updateField, prefillInquiry };
 }

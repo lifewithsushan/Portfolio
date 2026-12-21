@@ -13,7 +13,7 @@ function escapeHtml(value) {
     .replaceAll("'", "&#039;");
 }
 
-async function sendEmailViaAPI({ to, subject, html }) {
+async function sendEmailViaAPI({ to, subject, html, replyTo }) {
   const apiKey = process.env.SENDGRID_API_KEY;
   if (!apiKey) {
     console.warn("SENDGRID_API_KEY not set — skipping email");
@@ -28,7 +28,8 @@ async function sendEmailViaAPI({ to, subject, html }) {
     },
     body: JSON.stringify({
       personalizations: [{ to: [{ email: to }] }],
-      from: { email: "mail@sushankckhatri.com.np", name: "Sushan KC Khatri" },
+      from: { email: OWNER_EMAIL, name: "Sushan KC Khatri" },
+      ...(replyTo ? { reply_to: replyTo } : {}),
       subject,
       content: [{ type: "text/html", value: html }],
     }),
@@ -44,6 +45,7 @@ async function sendEmailViaAPI({ to, subject, html }) {
 async function notifyOwner({ name, email, message }) {
   return sendEmailViaAPI({
     to: OWNER_EMAIL,
+    replyTo: { email, name },
     subject: `New inquiry from ${name}`,
     html: `
       <h2>New Contact Form Submission</h2>
@@ -76,7 +78,14 @@ async function autoReply({ name, email }) {
 }
 
 async function sendWhatsApp({ name, email, message }) {
-  if (!process.env.TWILIO_ACCOUNT_SID || !process.env.TWILIO_AUTH_TOKEN) return false;
+  if (
+    !process.env.TWILIO_ACCOUNT_SID ||
+    !process.env.TWILIO_AUTH_TOKEN ||
+    !process.env.TWILIO_WHATSAPP_NUMBER ||
+    !process.env.OWNER_WHATSAPP
+  ) {
+    return false;
+  }
 
   const { default: twilio } = await import("twilio");
   const client = twilio(process.env.TWILIO_ACCOUNT_SID, process.env.TWILIO_AUTH_TOKEN);

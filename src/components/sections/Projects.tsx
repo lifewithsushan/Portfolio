@@ -13,7 +13,11 @@ import { fadeUp } from "@/hooks/useTextReveal";
 const allTags = [...new Set(projects.flatMap((p) => p.tech))].sort();
 const categories = ["All", ...allTags];
 
-export function Projects() {
+type ProjectsProps = {
+  onDiscussProject?: (projectTitle: string) => void;
+};
+
+export function Projects({ onDiscussProject }: ProjectsProps) {
   const [activeFilter, setActiveFilter] = useState("All");
   const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -264,7 +268,10 @@ export function Projects() {
               )}
               <a
                 href="#contact"
-                onClick={() => setSelectedProject(null)}
+                onClick={() => {
+                  onDiscussProject?.(selectedProject.title);
+                  setSelectedProject(null);
+                }}
                 className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-5 py-2.5 text-sm font-medium text-[var(--text)]/85 transition hover:border-[var(--primary)]/40 hover:text-[var(--primary)]"
               >
                 Discuss Similar Project

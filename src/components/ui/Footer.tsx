@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { FiGithub, FiLinkedin } from "react-icons/fi";
 import { SiWhatsapp, SiViber } from "react-icons/si";
+import { buildWhatsAppUrl, CONTACT_INFO } from "@/data/contact";
 import { staggerContainer, staggerItem } from "@/hooks/useAnimateInView";
 
 export function Footer() {
@@ -29,10 +30,10 @@ export function Footer() {
             </p>
             <div className="mt-6 flex gap-3">
               <motion.a
-                href="https://github.com/lifewithsushan"
+                href={CONTACT_INFO.githubUrl}
                 aria-label="Sushan KC Khatri on GitHub"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition hover:border-[var(--border)] hover:text-[var(--text)]"
                 whileHover={{ scale: 1.1, borderColor: "rgba(212,168,83,0.3)" }}
                 whileTap={{ scale: 0.95 }}
@@ -40,10 +41,10 @@ export function Footer() {
                 <FiGithub size={16} />
               </motion.a>
               <motion.a
-                href="https://www.linkedin.com/in/sushan-kc-khatri-93948a2b8"
+                href={CONTACT_INFO.linkedinUrl}
                 aria-label="Sushan KC Khatri on LinkedIn"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition hover:border-[var(--border)] hover:text-[var(--text)]"
                 whileHover={{ scale: 1.1, borderColor: "rgba(212,168,83,0.3)" }}
                 whileTap={{ scale: 0.95 }}
@@ -51,10 +52,10 @@ export function Footer() {
                 <FiLinkedin size={16} />
               </motion.a>
               <motion.a
-                href="https://wa.me/9779769364562"
+                href={buildWhatsAppUrl("Hi Sushan, I saw your portfolio and would like to connect!")}
                 aria-label="Contact Sushan KC Khatri on WhatsApp"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition hover:border-[var(--border)] hover:text-[var(--text)]"
                 whileHover={{ scale: 1.1, borderColor: "rgba(212,168,83,0.3)" }}
                 whileTap={{ scale: 0.95 }}
@@ -62,10 +63,8 @@ export function Footer() {
                 <SiWhatsapp size={16} />
               </motion.a>
               <motion.a
-                href="viber://chat?number=%2B9779769364562"
+                href={CONTACT_INFO.viberHref}
                 aria-label="Contact Sushan KC Khatri on Viber"
-                target="_blank"
-                rel="noreferrer"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition hover:border-[var(--border)] hover:text-[var(--text)]"
                 whileHover={{ scale: 1.1, borderColor: "rgba(212,168,83,0.3)" }}
                 whileTap={{ scale: 0.95 }}
@@ -93,8 +92,35 @@ export function Footer() {
           <motion.div variants={staggerItem}>
             <h4 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">Contact</h4>
             <div className="mt-5 space-y-3 text-[15px] text-[var(--muted)]">
-              <p>Satdobato, Lalitpur, Nepal</p>
-              <p>Available for freelance &amp; collaboration</p>
+              <p>{CONTACT_INFO.location}</p>
+              <p>
+                <a href={`mailto:${CONTACT_INFO.email}`} className="transition hover:text-[var(--primary)]">
+                  {CONTACT_INFO.email}
+                </a>
+              </p>
+              <p>
+                <a href={CONTACT_INFO.phoneHref} className="transition hover:text-[var(--primary)]">
+                  {CONTACT_INFO.phoneDisplay}
+                </a>
+              </p>
+              <div className="flex items-center gap-4 pt-1 text-sm">
+                <a
+                  href={buildWhatsAppUrl("Hi Sushan, I'd like to connect!")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[var(--primary)] hover:underline"
+                >
+                  <SiWhatsapp size={14} />
+                  WhatsApp
+                </a>
+                <a
+                  href={CONTACT_INFO.viberHref}
+                  className="inline-flex items-center gap-1.5 text-[var(--primary)] hover:underline"
+                >
+                  <SiViber size={14} />
+                  Viber
+                </a>
+              </div>
             </div>
           </motion.div>
         </motion.div>

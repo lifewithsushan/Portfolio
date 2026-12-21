@@ -5,7 +5,11 @@ import { TiltCard } from "@/components/ui/TiltCard";
 import { staggerContainer, staggerItem } from "@/hooks/useAnimateInView";
 import { fadeUp } from "@/hooks/useTextReveal";
 
-export function Services() {
+type ServicesProps = {
+  onSelectService?: (serviceTitle: string) => void;
+};
+
+export function Services({ onSelectService }: ServicesProps) {
   return (
     <section id="services" className="px-6 sm:px-8 py-20 sm:py-24 relative overflow-hidden">
       <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full bg-[var(--primary)]/2 blur-[120px] pointer-events-none" />
@@ -56,6 +60,7 @@ export function Services() {
                   <div className="mt-5">
                     <FlipButton
                       href="#contact"
+                      onClick={() => onSelectService?.(service.title)}
                       front={
                         <span className="inline-flex items-center gap-2 text-sm text-[var(--text)]/75 group-hover:text-[var(--text)] transition">
                           Get started

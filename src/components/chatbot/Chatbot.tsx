@@ -1,5 +1,7 @@
 import { type KeyboardEvent, useState, useRef, useEffect } from "react";
-import { FiMessageSquare, FiSend, FiX } from "react-icons/fi";
+import { FiMail, FiMessageSquare, FiSend, FiX } from "react-icons/fi";
+import { SiViber, SiWhatsapp } from "react-icons/si";
+import { buildWhatsAppUrl, CONTACT_INFO } from "@/data/contact";
 
 type Message = {
   from: "bot" | "user";
@@ -7,6 +9,30 @@ type Message = {
 };
 
 const API_BASE = import.meta.env.VITE_API_URL || "/api";
+
+const quickPrompts = [
+  { label: "Skills", query: "What are his skills?" },
+  { label: "Projects", query: "Tell me about his projects" },
+  { label: "Experience", query: "What is his experience?" },
+  { label: "Contact", query: "How can I contact him?" },
+];
+
+function getLocalFallbackReply(message: string): string {
+  const m = message.toLowerCase();
+  if (/skill|stack|tech|python|react|fastapi|docker/i.test(m)) {
+    return "Sushan works with Python, FastAPI, React, TypeScript, Tailwind CSS, PostgreSQL, Pandas, NumPy, Docker, and ML fundamentals.";
+  }
+  if (/project|work|built|ecommerce|ev|student|banking/i.test(m)) {
+    return "Featured projects include an EV Air-Quality Analysis (Kathmandu), Student Performance Analytics, a Python Banking System, and a Full Stack Ecommerce Platform (FastAPI + React).";
+  }
+  if (/experience|teach|arniko|sales|job|career/i.test(m)) {
+    return "Sushan is a Full Stack Developer & AI/ML Engineer who teaches Python at Arniko International Academy and previously handled technical sales at The IT Company.";
+  }
+  if (/contact|reach|email|phone|whatsapp|viber|hire/i.test(m)) {
+    return `You can reach Sushan at ${CONTACT_INFO.email} or message him on WhatsApp / Viber at ${CONTACT_INFO.phoneDisplay} using the quick buttons below.`;
+  }
+  return `Ask me about Sushan's skills, projects, experience, or connect directly via WhatsApp, Viber, or email (${CONTACT_INFO.email}).`;
+}
 
 function TypingDots() {
   return (
@@ -22,7 +48,7 @@ export function Chatbot() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Message[]>([
-    { from: "bot", text: "Hey there! I manage everything about Sushan — skills, projects, experience, education, certifications, contact, and more. What would you like to know?" },
+    { from: "bot", text: "Hey there! I manage everything about Sushan — skills, projects, experience, certifications, contact, and more. What would you like to know?" },
   ]);
   const [loading, setLoading] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -40,8 +66,8 @@ export function Chatbot() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  const submit = async () => {
-    const t = input.trim();
+  const sendMessage = async (textToSend: string) => {
+    const t = textToSend.trim();
     if (!t || loading) return;
     setInput("");
     setMessages((prev) => [...prev, { from: "user", text: t }]);
@@ -55,9 +81,9 @@ export function Chatbot() {
       });
       if (!res.ok) throw new Error("API error");
       const data = await res.json();
-      setMessages((prev) => [...prev, { from: "bot", text: data.reply }]);
+      setMessages((prev) => [...prev, { from: "bot", text: data.reply || getLocalFallbackReply(t) }]);
     } catch {
-      setMessages((prev) => [...prev, { from: "bot", text: "Sorry, I'm having trouble connecting. Please try again later." }]);
+      setMessages((prev) => [...prev, { from: "bot", text: getLocalFallbackReply(t) }]);
     } finally {
       setLoading(false);
     }
@@ -86,7 +112,7 @@ export function Chatbot() {
             </button>
           </div>
 
-          <div className="max-h-[min(320px,50dvh)] space-y-3 overflow-y-auto px-5 py-4">
+          <div className="max-h-[min(320px,45dvh)] space-y-3 overflow-y-auto px-5 py-4">
             {messages.map((msg, i) => (
               <div
                 key={i}
@@ -99,6 +125,20 @@ export function Chatbot() {
                 {msg.text}
               </div>
             ))}
+            {messages.length === 1 && !loading && (
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {quickPrompts.map((item) => (
+                  <button
+                    key={item.label}
+                    type="button"
+                    onClick={() => sendMessage(item.query)}
+                    className="rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3 py-1 text-xs text-[var(--muted)] transition hover:border-[var(--primary)]/40 hover:text-[var(--primary)]"
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            )}
             {loading && (
               <div className="max-w-[88%] rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-3 text-sm text-[var(--text)]/80">
                 <TypingDots />
@@ -107,13 +147,45 @@ export function Chatbot() {
             <div ref={bottomRef} />
           </div>
 
-          <div className="border-t border-[var(--border)] p-4">
+          <div className="border-t border-[var(--border)] px-4 pt-3 pb-4 space-y-3">
+            <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--muted)]">
+              <span>Direct connect:</span>
+              <div className="flex items-center gap-2">
+                <a
+                  href={buildWhatsAppUrl("Hi Sushan, I saw your portfolio and would like to connect!")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-2.5 py-1 text-[11px] text-[var(--text)]/85 hover:border-[var(--primary)]/40 hover:text-[var(--primary)] transition"
+                >
+                  <SiWhatsapp size={11} />
+                  WhatsApp
+                </a>
+                <a
+                  href={CONTACT_INFO.viberHref}
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-2.5 py-1 text-[11px] text-[var(--text)]/85 hover:border-[var(--primary)]/40 hover:text-[var(--primary)] transition"
+                >
+                  <SiViber size={11} />
+                  Viber
+                </a>
+                <a
+                  href={`mailto:${CONTACT_INFO.email}`}
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-2.5 py-1 text-[11px] text-[var(--text)]/85 hover:border-[var(--primary)]/40 hover:text-[var(--primary)] transition"
+                >
+                  <FiMail size={11} />
+                  Email
+                </a>
+              </div>
+            </div>
+
             <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-1.5 focus-within:border-[var(--primary)]/40">
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => {
-                  if (e.key === "Enter") { e.preventDefault(); submit(); }
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    sendMessage(input);
+                  }
                 }}
                 aria-label="Ask a question about Sushan"
                 placeholder="Ask me anything..."
@@ -123,7 +195,7 @@ export function Chatbot() {
               <button
                 type="button"
                 aria-label="Send message"
-                onClick={submit}
+                onClick={() => sendMessage(input)}
                 disabled={loading || !input.trim()}
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--primary)] text-[#0a0a0a] transition hover:brightness-110 disabled:opacity-50"
               >

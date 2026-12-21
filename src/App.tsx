@@ -24,7 +24,7 @@ import { useForm } from "@/hooks/useForm";
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { formData, formStatus, handleSubmit, updateField } = useForm();
+  const { formData, formStatus, handleSubmit, updateField, prefillInquiry } = useForm();
 
   return (
     <div className="relative min-h-screen overflow-x-hidden">
@@ -54,9 +54,17 @@ export default function App() {
         <SectionDivider />
         <Skills />
         <SectionDivider />
-        <Projects />
+        <Projects
+          onDiscussProject={(title) =>
+            prefillInquiry(`Hi Sushan, I'd like to discuss a project similar to "${title}".`)
+          }
+        />
         <SectionDivider />
-        <Services />
+        <Services
+          onSelectService={(title) =>
+            prefillInquiry(`Hi Sushan, I'm interested in your ${title} service.`)
+          }
+        />
         <SectionDivider />
         <Experience />
         <SectionDivider />
