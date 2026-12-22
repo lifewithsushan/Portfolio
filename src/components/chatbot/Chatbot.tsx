@@ -16,10 +16,86 @@ const quickPrompts = [
   { label: "Contact", query: "How can I contact him?" },
 ];
 
+function detectChatLanguage(message: string): "ne" | "ne-rom" | "en" {
+  if (/[\u0900-\u097F]/.test(message)) return "ne";
+  if (
+    /(?:\b(?:namaste|namaskar|sanchai|kasto|kasari|chha|cha|xa|haru|garne|garnu|huncha|hunchha|bhannus|bataunus|dhanyabad|dhanyawad|tapaiko|tapai|ramro|samparka|sikaune|banayeko|kahan|kaha|kati|kun|kaam|malai|timro|haina|chaina|bhanda|barema|baarema|sikna|hunxa|garxan|garnuhuncha|garira)\b|\b(?:sushan|skill|skills|project|projects|contact|email|phone|experience|resume|location|certifications?)\s+ko\b|\bko\s+(?:skill|skills|project|projects|contact|email|phone|experience|resume|baare|bare)\b)/i.test(
+      message
+    )
+  ) {
+    return "ne-rom";
+  }
+  return "en";
+}
+
 function getLocalFallbackReply(message: string): string {
+  const lang = detectChatLanguage(message);
   const m = message.toLowerCase();
+
+  if (lang === "ne") {
+    if (/नमस्ते|नमस्कार|हेलो|हाई|सञ्चै|कस्तो/.test(m)) {
+      return "नमस्ते! म सुशन केसी खत्रीको बारेमा सीप, प्रोजेक्ट, अनुभव, प्रमाणपत्र, र सम्पर्क जानकारी दिन सक्छु। तपाईं के जान्न चाहनुहुन्छ?";
+    }
+    if (/सीप|स्किल|टेक|प्रविधि|पाइथन|रियाक्ट|skill|tech|python|react|fastapi|docker/i.test(m)) {
+      return "सुशनले Python, JavaScript, React, Tailwind CSS, FastAPI, REST API, JWT, PostgreSQL, MySQL, Pandas, NumPy, Matplotlib, Machine Learning, Git, Linux र Docker सँग काम गर्नुहुन्छ।";
+    }
+    if (/प्रोजेक्ट|परियोजना|काम|बनाएको|project|ecommerce|banking/i.test(m)) {
+      return "सुशनका प्रमुख प्रोजेक्टहरू: १) EV Air Quality Analysis (काठमाडौं), २) Student Performance Data Analysis, ३) Python Banking Management System, र ४) Full Stack Ecommerce Platform (FastAPI + React)।";
+    }
+    if (/अनुभव|शिक्षक|पढाउने|अर्निको|सेल्स|experience|teach|arniko/i.test(m)) {
+      return "सुशन Full Stack Developer & AI/ML Engineer हुनुहुन्छ। उहाँ Arniko International Academy मा Python पढाउनुहुन्छ र पहिले The IT Company मा टेक्निकल सेल्समा काम गर्नुहुन्थ्यो।";
+    }
+    if (/प्रमाणपत्र|सर्टिफिकेट|पुरस्कार|अवार्ड|चेस|certif|award/i.test(m)) {
+      return "सुशनसँग Python Essentials (Cisco), Data Analysis with Python (Coursera), र RHCSA Track (Red Hat) प्रमाणपत्र छन्, साथै 100% Merit Scholarship, Best Mentor Award र Chess Gold Medal।";
+    }
+    if (/सम्पर्क|इमेल|फोन|नम्बर|ह्वाट्सएप|भाइबर|contact|email|phone|whatsapp|viber/i.test(m)) {
+      return `सुशनलाई ${CONTACT_INFO.email} मा इमेल वा WhatsApp / Viber मा ${CONTACT_INFO.phoneDisplay} मा सम्पर्क गर्न सक्नुहुन्छ।`;
+    }
+    if (/कहाँ|ठाउँ|बस्ने|ललितपुर|सातदोबाटो|नेपाल|location/i.test(m)) {
+      return `सुशन ${CONTACT_INFO.location} मा बस्नुहुन्छ र रिमोट अवसरहरूका लागि खुला हुनुहुन्छ।`;
+    }
+    if (/बायोडाटा|रिज्युम|सिभी|resume|cv/i.test(m)) {
+      return "तपाईंले Hero वा Experience सेक्सनको Resume बटनबाट सुशनको रिज्युम डाउनलोड गर्न सक्नुहुन्छ।";
+    }
+    if (/धन्यवाद|थ्याङ्क्स|राम्रो|thank/i.test(m)) {
+      return "तपाईंलाई पनि धन्यवाद! अरू केही जान्न मन भए सोध्नुहोस्।";
+    }
+    return "म सुशनको सीप, प्रोजेक्ट, अनुभव, प्रमाणपत्र वा सम्पर्कबारे मद्दत गर्न सक्छु। नेपाली, English वा जुनसुकै भाषामा सोध्नुहोस्!";
+  }
+
+  if (lang === "ne-rom") {
+    if (/\b(namaste|namaskar|hello|hi|hey|sanchai|kasto)\b/i.test(m)) {
+      return "Namaste! Ma Sushan ko skills, projects, experience, certifications, ra contact bare jankari dina sakchu. Tapai k janna chahanuhuncha?";
+    }
+    if (/\b(skill|skills|stack|tech|python|react|fastapi|docker|postgres|kaam)\b/i.test(m)) {
+      return "Sushan le Python, JavaScript, React, Tailwind CSS, FastAPI, REST API, JWT, PostgreSQL, MySQL, Pandas, NumPy, Matplotlib, Machine Learning, Git, Linux, ra Docker sanga kaam garnuhuncha.";
+    }
+    if (/\b(project|projects|banayeko|ecommerce|ev|student|banking)\b/i.test(m)) {
+      return "Sushan ko pramukh projects: 1) EV Air Quality Analysis (Kathmandu), 2) Student Performance Data Analysis, 3) Python Banking Management System, ra 4) Full Stack Ecommerce Platform (FastAPI + React).";
+    }
+    if (/\b(experience|teach|teacher|arniko|sales|company|job|sikaune)\b/i.test(m)) {
+      return "Sushan Full Stack Developer & AI/ML Engineer hunuhuncha. Uhale Arniko International Academy ma Python sikaunuhuncha ra pahile The IT Company ma technical sales garnuhunthyo.";
+    }
+    if (/\b(certif|certificate|certifications|award|merit|chess|mentor)\b/i.test(m)) {
+      return "Sushan sanga Python Essentials (Cisco), Data Analysis with Python (Coursera), ra RHCSA Track (Red Hat) certifications chan, sathai 100% Merit Scholarship, Best Mentor Award, ra Chess Gold Medal.";
+    }
+    if (/\b(contact|samparka|email|phone|call|whatsapp|viber|hire|freelance|number)\b/i.test(m)) {
+      return `Sushan lai ${CONTACT_INFO.email} ma email wa WhatsApp / Viber ma ${CONTACT_INFO.phoneDisplay} ma samparka garna saknuhuncha.`;
+    }
+    if (/\b(location|kahan|kaha|where|live|satdobato|lalitpur|nepal)\b/i.test(m)) {
+      return `Sushan ${CONTACT_INFO.location} ma basnuhuncha ra worldwide remote opportunities ko lagi khula hunuhuncha.`;
+    }
+    if (/\b(resume|cv|download)\b/i.test(m)) {
+      return "Tapai le Hero wa Experience section ko Resume button bata Sushan ko resume download garna saknuhuncha.";
+    }
+    if (/\b(dhanyabad|dhanyawad|thank|thanks|ramro)\b/i.test(m)) {
+      return "Tapai lai pani dhanyabad! Aru kehi janna man bhaye sodhnuhos.";
+    }
+    return "Ma Sushan ko skills, projects, experience, certifications, wa contact bare sahayog garna sakchu. Nepali, Roman Nepali, English, wa jun sukai bhasha ma sodhnuhos!";
+  }
+
   if (/^(hello|hi|hey|yo|howdy|good morning|good evening)\b/i.test(m)) {
-    return "Hey! I can tell you about Sushan's skills, projects, experience, certifications, resume, or how to reach him.";
+    return "Hey! I can tell you about Sushan's skills, projects, experience, certifications, resume, or how to reach him — in English, नेपाली, or any language!";
   }
   if (/skill|stack|tech|python|react|fastapi|docker|postgres/i.test(m)) {
     return "Sushan works with Python, JavaScript, FastAPI, React, Tailwind CSS, PostgreSQL, MySQL, Pandas, NumPy, Matplotlib, Git, Linux, Docker, and ML fundamentals.";
@@ -45,7 +121,7 @@ function getLocalFallbackReply(message: string): string {
   if (/thank|thanks|awesome|great|nice/i.test(m)) {
     return "You're welcome! Let me know if you want to explore anything else on Sushan's portfolio.";
   }
-  return `Ask me about Sushan's skills, projects, experience, certifications, or reach him via ${CONTACT_INFO.email} or the Contact section.`;
+  return `Ask me about Sushan's skills, projects, experience, certifications, or reach him via ${CONTACT_INFO.email} — in English, नेपाली, or any language!`;
 }
 
 function TypingDots() {
@@ -179,7 +255,7 @@ export function Chatbot() {
                   }
                 }}
                 aria-label="Ask a question about Sushan"
-                placeholder="Ask me anything..."
+                placeholder="Ask in English, नेपाली, or any language..."
                 disabled={loading}
                 className="w-full bg-transparent px-3 py-2 text-sm outline-none text-[var(--text)] placeholder:text-[var(--text)]/45 disabled:opacity-50"
               />
