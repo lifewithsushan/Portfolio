@@ -229,7 +229,7 @@ export function Contact({
               />
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <p className="text-sm text-[var(--text)]/55">
-                  I&rsquo;ll respond within 24h &middot; instant confirmation email sent on submit
+                  I&rsquo;ll respond within 24h
                 </p>
                 <FlipButton
                   type="submit"
@@ -268,7 +268,7 @@ export function Contact({
                     <p>
                       {autoReplySent && submittedEmail
                         ? `Thanks! Your message was sent and an automatic confirmation reply was emailed to ${submittedEmail}.`
-                        : "Thanks! I’ll get back to you within 24 hours."}
+                        : "Thanks! Your message was received — I’ll get back to you within 24 hours."}
                     </p>
                   ) : (
                     <div className="flex flex-wrap items-center justify-between gap-3">

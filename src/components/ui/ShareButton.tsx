@@ -13,8 +13,10 @@ export function ShareButton() {
           url: window.location.href,
         });
         return;
-      } catch {
-        // User cancelled or share failed; fall back to clipboard only if share wasn't aborted
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") {
+          return;
+        }
       }
     }
     try {
@@ -31,7 +33,7 @@ export function ShareButton() {
       type="button"
       onClick={share}
       aria-label={copied ? "Portfolio link copied" : "Share portfolio"}
-      className="fixed bottom-4 left-[4.25rem] sm:bottom-6 sm:left-20 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-control)] backdrop-blur-md text-[var(--muted)] shadow-lg transition hover:border-[var(--primary)]/40 hover:text-[var(--primary)]"
+      className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-control)] backdrop-blur-md text-[var(--muted)] shadow-lg transition hover:border-[var(--primary)]/40 hover:text-[var(--primary)]"
       title={copied ? "Link copied!" : "Share portfolio"}
     >
       {copied ? <FiCheck size={16} className="text-[var(--primary)]" /> : <FiShare2 size={16} />}

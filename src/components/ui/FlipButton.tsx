@@ -22,7 +22,9 @@ export function FlipButton({
   disabled = false,
 }: FlipButtonProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const outerLayoutClass = className.includes("w-full") ? "block w-full" : "inline-block";
+  const outerLayoutClass = className.includes("w-full")
+    ? "block w-full rounded-xl"
+    : "inline-block rounded-full";
 
   const onMouseMove = (e: React.MouseEvent) => {
     if (disabled) return;
@@ -69,7 +71,7 @@ export function FlipButton({
         download={download}
         className={outerLayoutClass}
         target={href.startsWith("http") ? "_blank" : undefined}
-        rel={href.startsWith("http") ? "noreferrer" : undefined}
+        rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
       >
         {content}
       </a>

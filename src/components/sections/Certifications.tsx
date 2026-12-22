@@ -39,10 +39,10 @@ export function Certifications() {
           {certifications.map((cert) => {
             const Icon = cert.icon;
             return (
-              <motion.div key={cert.title} variants={staggerItem}>
-                <TiltCard intensity={3} className="card-hover rounded-2xl border border-[var(--border)] p-5">
+              <motion.div key={cert.title} variants={staggerItem} className="h-full">
+                <TiltCard intensity={3} className="card-hover rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 h-full">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--card-bg)] text-[var(--muted)]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--primary)]/10 text-[var(--primary)]">
                       <Icon size={18} />
                     </div>
                     <div>
@@ -66,10 +66,10 @@ export function Certifications() {
           {achievements.map((item) => {
             const Icon = item.icon;
             return (
-              <motion.div key={item.title} variants={staggerItem}>
-                <TiltCard intensity={3} className="card-hover rounded-2xl border border-[var(--border)] p-5">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--primary)]/10 text-[var(--primary)]">
+              <motion.div key={item.title} variants={staggerItem} className="h-full">
+                <TiltCard intensity={3} className="card-hover rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 h-full">
+                  <div className="flex items-start gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--primary)]/10 text-[var(--primary)]">
                       <Icon size={18} />
                     </div>
                     <div>

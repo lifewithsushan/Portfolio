@@ -1,10 +1,4 @@
-import { fileURLToPath } from "url";
-import { dirname, resolve } from "path";
-import { config } from "dotenv";
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
-config({ path: resolve(__dirname, ".env") });
-
+import "./loadEnv.js";
 import express from "express";
 import cors from "cors";
 import { chatRouter } from "./routes/chat.js";

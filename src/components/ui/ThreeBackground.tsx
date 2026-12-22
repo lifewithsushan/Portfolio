@@ -157,6 +157,7 @@ function TechParticles() {
 export function ThreeBackground() {
   const [opacity, setOpacity] = useState(0.38);
   const [enabled, setEnabled] = useState(true);
+  const visible = opacity > 0.01;
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -168,6 +169,7 @@ export function ThreeBackground() {
       const scrollY = window.scrollY;
       setOpacity(Math.max(0, 0.38 - scrollY / 700));
     };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -176,8 +178,16 @@ export function ThreeBackground() {
 
   return (
     <CanvasErrorBoundary>
-      <div className="fixed inset-0 pointer-events-none z-0" style={{ opacity }}>
-        <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0.5, 5.5], fov: 50 }}>
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none z-0"
+        style={{ opacity }}
+      >
+        <Canvas
+          frameloop={visible ? "always" : "never"}
+          dpr={[1, 1.5]}
+          camera={{ position: [0, 0.5, 5.5], fov: 50 }}
+        >
           <ambientLight intensity={0.3} />
           <pointLight position={[5, 5, 5]} intensity={0.6} color="#d4a853" />
           <pointLight position={[-4, 3, 3]} intensity={0.35} color="#f5e6b0" />

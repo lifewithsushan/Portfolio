@@ -10,7 +10,17 @@ import { Modal } from "@/components/ui/Modal";
 import { staggerContainer, staggerItem } from "@/hooks/useAnimateInView";
 import { fadeUp } from "@/hooks/useTextReveal";
 
-const allTags = [...new Set(projects.flatMap((p) => p.tech))].sort();
+const tagCounts = projects.reduce<Record<string, number>>((acc, p) => {
+  p.tech.forEach((t) => {
+    acc[t] = (acc[t] ?? 0) + 1;
+  });
+  return acc;
+}, {});
+
+const allTags = Object.keys(tagCounts).sort((a, b) => {
+  const diff = (tagCounts[b] ?? 0) - (tagCounts[a] ?? 0);
+  return diff !== 0 ? diff : a.localeCompare(b);
+});
 const categories = ["All", ...allTags];
 
 type ProjectsProps = {
@@ -53,29 +63,34 @@ export function Projects({ onDiscussProject }: ProjectsProps) {
           viewport={{ once: true }}
           transition={{ delay: 0.2, duration: 0.5 }}
         >
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setActiveFilter(cat)}
-              aria-pressed={activeFilter === cat}
-              className={`rounded-full border px-4 py-1.5 text-[12px] font-medium transition-all ${
-                activeFilter === cat
-                  ? "border-[var(--primary)] bg-[var(--primary)]/15 text-[var(--primary)]"
-                  : "border-[var(--border)] text-[var(--muted)] hover:border-[var(--primary)]/30 hover:text-[var(--text)]"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+          {categories.map((cat) => {
+            const count = cat === "All" ? projects.length : (tagCounts[cat] ?? 0);
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveFilter(cat)}
+                aria-pressed={activeFilter === cat}
+                className={`rounded-full border px-4 py-1.5 text-[12px] font-medium transition-all ${
+                  activeFilter === cat
+                    ? "border-[var(--primary)] bg-[var(--primary)]/15 text-[var(--primary)]"
+                    : "border-[var(--border)] text-[var(--muted)] hover:border-[var(--primary)]/30 hover:text-[var(--text)]"
+                }`}
+              >
+                {cat}
+                <span className="ml-1.5 text-[10px] font-mono tabular-nums opacity-70">
+                  {count}
+                </span>
+              </button>
+            );
+          })}
         </motion.div>
 
         <motion.div
           className="mt-8 grid gap-10 md:grid-cols-2"
           variants={staggerContainer}
           initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
+          animate="show"
           key={activeFilter}
         >
           {filtered.map((project, index) => (
@@ -117,7 +132,9 @@ export function Projects({ onDiscussProject }: ProjectsProps) {
 
                 <div className="mt-6">
                   <div className="flex items-center gap-3 text-xs text-[var(--muted)] mb-2">
-                    <span className="text-[13px] font-mono text-[var(--text)]/45">00{index + 1}</span>
+                    <span className="text-[13px] font-mono tabular-nums text-[var(--primary)]/70">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                   </div>
                   <h3 className="text-xl font-semibold group-hover:text-[var(--primary)] transition-colors duration-300">
                     {project.title}

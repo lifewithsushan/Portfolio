@@ -9,7 +9,7 @@ type Props = {
 
 export function TiltCard({ children, className = "", intensity = 6 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [tilt, setTilt] = useState({ x: 0, y: 0, yLift: 0 });
 
   const handleMouse = (e: React.MouseEvent) => {
     const rect = ref.current?.getBoundingClientRect();
@@ -18,20 +18,20 @@ export function TiltCard({ children, className = "", intensity = 6 }: Props) {
     const cy = rect.top + rect.height / 2;
     const dx = (e.clientX - cx) / rect.width;
     const dy = (e.clientY - cy) / rect.height;
-    setTilt({ x: dy * -intensity, y: dx * intensity });
+    setTilt({ x: dy * -intensity, y: dx * intensity, yLift: -4 });
   };
 
-  const reset = () => setTilt({ x: 0, y: 0 });
+  const reset = () => setTilt({ x: 0, y: 0, yLift: 0 });
 
   return (
     <motion.div
       ref={ref}
       onMouseMove={handleMouse}
       onMouseLeave={reset}
-      className={className}
+      className={`tilt-card ${className}`}
       style={{ perspective: "800px" }}
-      animate={{ rotateX: tilt.x, rotateY: tilt.y }}
-      transition={{ type: "spring", stiffness: 200, damping: 20 }}
+      animate={{ rotateX: tilt.x, rotateY: tilt.y, y: tilt.yLift }}
+      transition={{ type: "spring", stiffness: 220, damping: 22 }}
     >
       {children}
     </motion.div>

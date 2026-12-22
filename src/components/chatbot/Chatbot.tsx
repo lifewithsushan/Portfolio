@@ -18,8 +18,11 @@ const quickPrompts = [
 
 function getLocalFallbackReply(message: string): string {
   const m = message.toLowerCase();
-  if (/skill|stack|tech|python|react|fastapi|docker/i.test(m)) {
-    return "Sushan works with Python, FastAPI, React, TypeScript, Tailwind CSS, PostgreSQL, Pandas, NumPy, Docker, and ML fundamentals.";
+  if (/^(hello|hi|hey|yo|howdy|good morning|good evening)\b/i.test(m)) {
+    return "Hey! I can tell you about Sushan's skills, projects, experience, certifications, resume, or how to reach him.";
+  }
+  if (/skill|stack|tech|python|react|fastapi|docker|postgres/i.test(m)) {
+    return "Sushan works with Python, JavaScript, FastAPI, React, Tailwind CSS, PostgreSQL, MySQL, Pandas, NumPy, Matplotlib, Git, Linux, Docker, and ML fundamentals.";
   }
   if (/project|work|built|ecommerce|ev|student|banking/i.test(m)) {
     return "Featured projects include an EV Air-Quality Analysis (Kathmandu), Student Performance Analytics, a Python Banking System, and a Full Stack Ecommerce Platform (FastAPI + React).";
@@ -27,10 +30,22 @@ function getLocalFallbackReply(message: string): string {
   if (/experience|teach|arniko|sales|job|career/i.test(m)) {
     return "Sushan is a Full Stack Developer & AI/ML Engineer who teaches Python at Arniko International Academy and previously handled technical sales at The IT Company.";
   }
-  if (/contact|reach|email|phone|whatsapp|viber|linkedin|github|hire/i.test(m)) {
-    return `You can reach Sushan at ${CONTACT_INFO.email} or on WhatsApp / Viber at ${CONTACT_INFO.phoneDisplay} in the Contact section below.`;
+  if (/certif|award|merit|chess|mentor/i.test(m)) {
+    return "Certifications include Python Essentials (Cisco), Data Analysis with Python (Coursera), and RHCSA Track (Red Hat), alongside a 100% Merit Scholarship, Best Mentor Award, and Chess Gold Medal.";
   }
-  return `Ask me about Sushan's skills, projects, experience, or reach him via ${CONTACT_INFO.email} or the Contact section.`;
+  if (/resume|cv|download/i.test(m)) {
+    return "You can download Sushan's resume directly from the Resume button in the Hero or Experience section.";
+  }
+  if (/location|where|live|nepal|lalitpur|satdobato/i.test(m)) {
+    return `Sushan is based in ${CONTACT_INFO.location} and is open to remote opportunities worldwide.`;
+  }
+  if (/contact|reach|email|phone|whatsapp|viber|linkedin|github|hire|freelance/i.test(m)) {
+    return `You can reach Sushan via the Contact form below, by email at ${CONTACT_INFO.email}, or on WhatsApp / Viber at ${CONTACT_INFO.phoneDisplay}.`;
+  }
+  if (/thank|thanks|awesome|great|nice/i.test(m)) {
+    return "You're welcome! Let me know if you want to explore anything else on Sushan's portfolio.";
+  }
+  return `Ask me about Sushan's skills, projects, experience, certifications, or reach him via ${CONTACT_INFO.email} or the Contact section.`;
 }
 
 function TypingDots() {
@@ -51,6 +66,7 @@ export function Chatbot() {
   ]);
   const [loading, setLoading] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -58,11 +74,15 @@ export function Chatbot() {
 
   useEffect(() => {
     if (!open) return;
+    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 60);
     const onKeyDown = (e: globalThis.KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [open]);
 
   const sendMessage = async (textToSend: string) => {
@@ -149,6 +169,7 @@ export function Chatbot() {
           <div className="border-t border-[var(--border)] p-4">
             <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-1.5 focus-within:border-[var(--primary)]/40">
               <input
+                ref={inputRef}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => {

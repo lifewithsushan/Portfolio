@@ -44,9 +44,15 @@ button, input, textarea { font: inherit; }
 
 ::selection { background: rgba(212, 168, 83, 0.25); color: #fff; }
 
-::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(255, 255, 255, 0.08); }
+::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(255, 255, 255, 0.12); transition: background 0.2s ease; }
+::-webkit-scrollbar-thumb:hover { background: rgba(212, 168, 83, 0.45); }
+
+:is(a, button, input, textarea):focus-visible {
+  outline: 2px solid rgba(212, 168, 83, 0.65);
+  outline-offset: 2px;
+}
 
 .nav-glass {
   background: rgba(10, 10, 10, 0.85);
@@ -95,7 +101,25 @@ button, input, textarea { font: inherit; }
 .card-hover:hover {
   transform: translateY(-6px);
   box-shadow: 0 12px 48px rgba(212, 168, 83, 0.1), 0 2px 8px rgba(212, 168, 83, 0.05);
-  border-color: rgba(212, 168, 83, 0.2);
+  border-color: rgba(212, 168, 83, 0.22);
+}
+
+.tilt-card.card-hover:hover {
+  transform: none;
+}
+
+@keyframes marquee-scroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.marquee-track {
+  animation: marquee-scroll var(--marquee-duration, 30s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
 }
 
 @keyframes gold-shimmer {
@@ -117,7 +141,8 @@ button, input, textarea { font: inherit; }
     scroll-behavior: auto;
   }
 
-  .name-shimmer {
+  .name-shimmer,
+  .marquee-track {
     animation: none;
   }
 

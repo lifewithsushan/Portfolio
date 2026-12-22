@@ -38,16 +38,16 @@ export function Testimonials() {
             <motion.div
               key={item.name}
               variants={staggerItem}
-              className="card-hover rounded-2xl border border-[var(--border)] p-6"
+              className="card-hover rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-6 flex flex-col h-full"
             >
               <div className="flex items-center gap-1 mb-4">
                 {[...Array(5)].map((_, i) => (
                   <FiStar key={i} size={14} className="fill-[var(--primary)] text-[var(--primary)]" />
                 ))}
               </div>
-              <p className="text-[15px] leading-7 text-[var(--text)]/80">&ldquo;{item.text}&rdquo;</p>
+              <p className="text-[15px] leading-7 text-[var(--text)]/80 flex-1">&ldquo;{item.text}&rdquo;</p>
               <div className="mt-5 flex items-center gap-3 border-t border-[var(--border)] pt-4">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--primary)]/10 text-[13px] font-semibold text-[var(--primary)]">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--primary)]/10 text-[13px] font-semibold text-[var(--primary)]">
                   {item.name.charAt(0)}
                 </div>
                 <div>

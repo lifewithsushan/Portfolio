@@ -7,6 +7,7 @@ export function BackToTop() {
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 600);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -20,8 +21,9 @@ export function BackToTop() {
           initial={{ opacity: 0, scale: 0.5 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.5 }}
+          transition={{ duration: 0.2 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-control)] backdrop-blur-md text-[var(--primary)] shadow-lg transition hover:border-[var(--primary)]/40 hover:bg-[var(--primary)]/15"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-control)] backdrop-blur-md text-[var(--primary)] shadow-lg transition hover:border-[var(--primary)]/40 hover:bg-[var(--primary)]/15"
         >
           <FiArrowUp size={18} />
         </motion.button>

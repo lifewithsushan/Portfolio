@@ -97,8 +97,10 @@ export default function App() {
 
       <ThreeBackground />
       <ScrollProgress />
-      <BackToTop />
-      <ShareButton />
+      <div className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-50 flex items-center gap-2.5">
+        <BackToTop />
+        <ShareButton />
+      </div>
       <Footer />
       <Chatbot />
       <CursorFollower />

@@ -193,7 +193,7 @@ export function About() {
               transition={{ delay: 0.3 }}
             >
               <StatItem end={3} suffix="+" label="Years of Experience" />
-              <StatItem end={17} suffix="" label="Technologies Mastered" />
+              <StatItem end={skills.length} suffix="" label="Technologies Mastered" />
               <StatItem end={15} suffix="+" label="Projects Delivered" />
             </motion.div>
 

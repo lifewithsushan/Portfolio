@@ -1,6 +1,15 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { FiArrowRight, FiChevronDown, FiCode, FiCpu, FiDatabase, FiGithub, FiLinkedin } from "react-icons/fi";
+import {
+  FiArrowRight,
+  FiChevronDown,
+  FiCode,
+  FiCpu,
+  FiDatabase,
+  FiDownload,
+  FiGithub,
+  FiLinkedin,
+} from "react-icons/fi";
 import { CONTACT_INFO } from "@/data/contact";
 import { FlipButton } from "@/components/ui/FlipButton";
 import { useTypewriter } from "@/hooks/useTypewriter";
@@ -15,9 +24,10 @@ const roles = [
 ];
 
 export function Hero() {
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const spotlightRef = useRef<HTMLDivElement>(null);
   const { ref: typeRef, displayed } = useTypewriter(
-    "Building scalable full-stack applications that solve real business problems — from logistics dashboards to AI-powered platforms."
+    "Building scalable full-stack applications that solve real business problems — from logistics dashboards to AI-powered platforms.",
+    20
   );
 
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -26,9 +36,10 @@ export function Hero() {
 
   const handleMouseMove = (e: React.MouseEvent) => {
     const rect = sectionRef.current?.getBoundingClientRect();
-    if (rect) {
-      setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-    }
+    if (!rect || !spotlightRef.current) return;
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    spotlightRef.current.style.background = `radial-gradient(600px at ${x}px ${y}px, rgba(212,168,83,0.08), transparent 80%)`;
   };
 
   return (
@@ -48,10 +59,9 @@ export function Hero() {
       <div className="absolute inset-0 z-[1] bg-gradient-to-t from-[var(--bg)] via-transparent to-[var(--bg)]/30" />
       <div className="absolute inset-0 z-[1] bg-gradient-to-b from-[var(--primary)]/8 via-transparent to-transparent pointer-events-none" />
       <div
-        className="pointer-events-none absolute inset-0 z-[2] transition-[background] duration-500"
-        style={{
-          background: `radial-gradient(600px at ${mousePos.x}px ${mousePos.y}px, rgba(212,168,83,0.07), transparent 80%)`,
-        }}
+        ref={spotlightRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[2]"
       />
 
       <div className="mx-auto w-full max-w-7xl pt-20 sm:pt-24 relative z-10">
@@ -89,7 +99,14 @@ export function Hero() {
                 <FiLinkedin size={12} />
                 LinkedIn
               </a>
-
+              <a
+                href="/Sushan-KC-Khatri-Resume.html"
+                download
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3.5 py-1.5 text-[11px] font-medium text-[var(--muted)] hover:text-[var(--primary)] hover:border-[var(--primary)]/35 transition"
+              >
+                <FiDownload size={12} />
+                Resume
+              </a>
             </motion.div>
 
             <motion.h1 variants={staggerItem} className="text-[clamp(2.5rem,10vw,8rem)] leading-[0.9] tracking-[-0.04em] font-bold">
@@ -98,7 +115,7 @@ export function Hero() {
                   key={word}
                   initial={{ opacity: 0, y: 80, rotateX: -50 }}
                   animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                  transition={{ delay: 0.3 + i * 0.15, duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+                  transition={{ delay: 0.2 + i * 0.12, duration: 0.65, ease: [0.25, 0.1, 0.25, 1] }}
                   className="inline-block mr-[0.12em]"
                   style={{ perspective: "800px" }}
                 >
@@ -114,7 +131,10 @@ export function Hero() {
               className="mt-5 sm:mt-6 max-w-xl text-sm sm:text-base leading-7 sm:leading-8 text-[var(--text)]/70 min-h-[4.5rem] sm:min-h-[4rem]"
             >
               {displayed}
-              <span className="inline-block w-[2px] h-[1em] bg-[var(--primary)] ml-0.5 animate-pulse align-middle" />
+              <span
+                aria-hidden="true"
+                className="inline-block w-[2px] h-[1em] bg-[var(--primary)] ml-0.5 animate-pulse align-middle"
+              />
             </motion.div>
 
             <motion.div variants={staggerItem} className="mt-8 sm:mt-10 flex flex-wrap gap-3 sm:gap-4">
@@ -164,8 +184,8 @@ export function Hero() {
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 2.5, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
+        transition={{ delay: 1.4, duration: 0.7 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 hidden sm:flex flex-col items-center gap-2"
       >
         <span className="text-[9px] uppercase tracking-[0.2em] text-[var(--text)]/45">
           Scroll
