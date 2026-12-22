@@ -47,7 +47,14 @@ Keep responses under 3 sentences. Be friendly and professional. If asked somethi
 
 export function detectChatLanguage(message) {
   const m = String(message || "").trim();
+  if (/[\u3040-\u30FF]/.test(m)) return "ja";
+  if (/[\uAC00-\uD7AF\u1100-\u11FF]/.test(m)) return "ko";
+  if (/[\u4E00-\u9FFF]/.test(m)) return "zh";
+  if (/[\u0600-\u06FF]/.test(m)) return "ar";
   if (/[\u0900-\u097F]/.test(m)) {
+    const isNepaliSpecific = /हुनुहुन्छ|गर्नुहुन्छ|गर्नुहोस्|सक्नुहुन्छ|तपाईं|तपाईको|सम्पर्क|प्रोजेक्टहरू|छन्|छैन|मेरो|हाम्रो|कसरी|कहाँ/.test(m);
+    const isHindiSpecific = /क्या|कैसे|आपका|आपकी|आपके|बताइए|बताओ|चाहिए|संपर्क|मेरा|मेरी|कहां|कहाँ\s+रहते|हैं|(?<!\S)है(?!\S)/.test(m);
+    if (isHindiSpecific && !isNepaliSpecific) return "hi";
     return "ne";
   }
   if (
@@ -57,7 +64,34 @@ export function detectChatLanguage(message) {
   ) {
     return "ne-rom";
   }
+  if (/[¿¡]|\b(hola|gracias|sobre|proyecto|proyectos|habilidades|experiencia|contacto|cómo|qué|dónde|puedo|trabajar)\b/i.test(m)) {
+    return "es";
+  }
+  if (/\b(bonjour|salut|merci|comment|projet|projets|compétences|expérience|contacter|travailler|avec|pourquoi)\b/i.test(m)) {
+    return "fr";
+  }
   return "en";
+}
+
+function getMultilingualFallback(lang) {
+  switch (lang) {
+    case "ja":
+      return "スシャン（Sushan KC Khatri）はネパールのラリトプールを拠点とするフルスタック開発者・AI/MLエンジニアです。スキル、プロジェクト、経歴の詳細はポートフォリオをご覧いただくか、mail@sushankckhatri.com.np または +977 9769364562 までお問い合わせください。";
+    case "ko":
+      return "수샨(Sushan KC Khatri)은 네팔 랄리트푸르 기반의 풀스택 개발자 겸 AI/ML 엔지니어입니다. 기술 스택, 프로젝트 및 경력은 포트폴리오에서 확인하시거나 mail@sushankckhatri.com.np 또는 +977 9769364562 로 문의해 주세요.";
+    case "zh":
+      return "Sushan KC Khatri 是一位来自尼泊尔拉利特布尔的全栈开发工程师兼 AI/ML 工程师。您可以在作品集中查看他的技能、项目与经历，或通过 mail@sushankckhatri.com.np / +977 9769364562 联系他。";
+    case "ar":
+      return "سوشان (Sushan KC Khatri) مطور Full Stack ومهندس AI/ML مقيم في نيبال. يمكنك الاطلاع على مهاراته ومشاريعه في هذا الموقع، أو التواصل معه عبر mail@sushankckhatri.com.np أو +977 9769364562.";
+    case "hi":
+      return "सुशन (Sushan KC Khatri) नेपाल के ललितपुर स्थित Full Stack Developer और AI/ML Engineer हैं। आप उनके स्किल्स, प्रोजेक्ट्स और अनुभव पोर्टफोलियो पर देख सकते हैं, या mail@sushankckhatri.com.np / +977 9769364562 पर संपर्क कर सकते हैं।";
+    case "es":
+      return "Sushan KC Khatri es desarrollador Full Stack e ingeniero de AI/ML con sede en Nepal. Puedes ver sus habilidades, proyectos y experiencia en este portafolio, o contactarlo en mail@sushankckhatri.com.np o +977 9769364562.";
+    case "fr":
+      return "Sushan KC Khatri est développeur Full Stack et ingénieur AI/ML basé au Népal. Vous pouvez découvrir ses compétences, projets et expériences sur ce portfolio, ou le contacter à mail@sushankckhatri.com.np ou au +977 9769364562.";
+    default:
+      return null;
+  }
 }
 
 function getNepaliReply(m) {
@@ -134,6 +168,8 @@ export function getFallbackReply(message) {
 
   if (lang === "ne") return getNepaliReply(m);
   if (lang === "ne-rom") return getRomanNepaliReply(m);
+  const localized = getMultilingualFallback(lang);
+  if (localized) return localized;
 
   if (/\b(hello|hi|hey|sup|yo|howdy|good morning|good evening)\b/i.test(m)) {
     return "Hey there! I manage everything about Sushan — skills, projects, experience, certifications, contact, and more. You can ask me in English, नेपाली, or any language!";
@@ -222,6 +258,51 @@ export function getFallbackReply(message) {
   return "I can help with anything about Sushan — skills, projects, experience, certifications, or contact info. Ask me in English, नेपाली, or any language!";
 }
 
+async function callGemini(cleanMessage, apiKey) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${apiKey}`;
+  const payload = JSON.stringify({
+    system_instruction: {
+      parts: [{ text: SYSTEM_PROMPT }],
+    },
+    contents: [
+      {
+        role: "user",
+        parts: [{ text: cleanMessage }],
+      },
+    ],
+  });
+
+  const retryableStatuses = new Set([429, 500, 502, 503, 504]);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const response = await fetch(url, {
+      method: "POST",
+      signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
+      headers: { "Content-Type": "application/json" },
+      body: payload,
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      const parts = data.candidates?.[0]?.content?.parts;
+      if (Array.isArray(parts)) {
+        const text = parts
+          .map((p) => (typeof p?.text === "string" ? p.text : ""))
+          .join("")
+          .trim();
+        if (text) return text;
+      }
+      return null;
+    }
+
+    console.error(`Gemini API error (attempt ${attempt + 1}):`, response.status);
+    if (!retryableStatuses.has(response.status) || attempt === 1) {
+      return null;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 400));
+  }
+  return null;
+}
+
 chatRouter.post("/", async (req, res) => {
   const { message } = req.body ?? {};
   if (!message || typeof message !== "string") {
@@ -237,34 +318,9 @@ chatRouter.post("/", async (req, res) => {
 
   if (apiKey) {
     try {
-      const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${apiKey}`,
-        {
-          method: "POST",
-          signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            system_instruction: {
-              parts: [{ text: SYSTEM_PROMPT }],
-            },
-            contents: [
-              {
-                role: "user",
-                parts: [{ text: cleanMessage }],
-              },
-            ],
-          }),
-        }
-      );
-
-      if (response.ok) {
-        const data = await response.json();
-        const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (text) {
-          return res.json({ reply: text });
-        }
-      } else {
-        console.error("Gemini API error:", response.status);
+      const text = await callGemini(cleanMessage, apiKey);
+      if (text) {
+        return res.json({ reply: text });
       }
     } catch (err) {
       console.error("Chat error:", err);

@@ -16,8 +16,19 @@ const quickPrompts = [
   { label: "Contact", query: "How can I contact him?" },
 ];
 
-function detectChatLanguage(message: string): "ne" | "ne-rom" | "en" {
-  if (/[\u0900-\u097F]/.test(message)) return "ne";
+type ChatLang = "ne" | "ne-rom" | "ja" | "ko" | "zh" | "ar" | "hi" | "es" | "fr" | "en";
+
+function detectChatLanguage(message: string): ChatLang {
+  if (/[\u3040-\u30FF]/.test(message)) return "ja";
+  if (/[\uAC00-\uD7AF\u1100-\u11FF]/.test(message)) return "ko";
+  if (/[\u4E00-\u9FFF]/.test(message)) return "zh";
+  if (/[\u0600-\u06FF]/.test(message)) return "ar";
+  if (/[\u0900-\u097F]/.test(message)) {
+    const isNepaliSpecific = /हुनुहुन्छ|गर्नुहुन्छ|गर्नुहोस्|सक्नुहुन्छ|तपाईं|तपाईको|सम्पर्क|प्रोजेक्टहरू|छन्|छैन|मेरो|हाम्रो|कसरी|कहाँ/.test(message);
+    const isHindiSpecific = /क्या|कैसे|आपका|आपकी|आपके|बताइए|बताओ|चाहिए|संपर्क|मेरा|मेरी|कहां|कहाँ\s+रहते|हैं|(?<!\S)है(?!\S)/.test(message);
+    if (isHindiSpecific && !isNepaliSpecific) return "hi";
+    return "ne";
+  }
   if (
     /(?:\b(?:namaste|namaskar|sanchai|kasto|kasari|chha|cha|xa|haru|garne|garnu|huncha|hunchha|bhannus|bataunus|dhanyabad|dhanyawad|tapaiko|tapai|ramro|samparka|sikaune|banayeko|kahan|kaha|kati|kun|kaam|malai|timro|haina|chaina|bhanda|barema|baarema|sikna|hunxa|garxan|garnuhuncha|garira)\b|\b(?:sushan|skill|skills|project|projects|contact|email|phone|experience|resume|location|certifications?)\s+ko\b|\bko\s+(?:skill|skills|project|projects|contact|email|phone|experience|resume|baare|bare)\b)/i.test(
       message
@@ -25,12 +36,40 @@ function detectChatLanguage(message: string): "ne" | "ne-rom" | "en" {
   ) {
     return "ne-rom";
   }
+  if (/[¿¡]|\b(hola|gracias|sobre|proyecto|proyectos|habilidades|experiencia|contacto|cómo|qué|dónde|puedo|trabajar)\b/i.test(message)) {
+    return "es";
+  }
+  if (/\b(bonjour|salut|merci|comment|projet|projets|compétences|expérience|contacter|travailler|avec|pourquoi)\b/i.test(message)) {
+    return "fr";
+  }
   return "en";
 }
 
 function getLocalFallbackReply(message: string): string {
   const lang = detectChatLanguage(message);
   const m = message.toLowerCase();
+
+  if (lang === "ja") {
+    return `スシャン（Sushan KC Khatri）はネパール拠点のフルスタック開発者・AI/MLエンジニアです。詳細は ${CONTACT_INFO.email} または ${CONTACT_INFO.phoneDisplay} までお問い合わせください。`;
+  }
+  if (lang === "ko") {
+    return `수샨(Sushan KC Khatri)은 네팔 기반의 풀스택 개발자 겸 AI/ML 엔지니어입니다. 문의는 ${CONTACT_INFO.email} 또는 ${CONTACT_INFO.phoneDisplay} 로 연락해 주세요.`;
+  }
+  if (lang === "zh") {
+    return `Sushan KC Khatri 是一位来自尼泊尔的全栈开发工程师兼 AI/ML 工程师。欢迎通过 ${CONTACT_INFO.email} 或 ${CONTACT_INFO.phoneDisplay} 联系他。`;
+  }
+  if (lang === "ar") {
+    return `سوشان (Sushan KC Khatri) مطور Full Stack ومهندس AI/ML مقيم في نيبال. للتواصل: ${CONTACT_INFO.email} أو ${CONTACT_INFO.phoneDisplay}.`;
+  }
+  if (lang === "hi") {
+    return `सुशन (Sushan KC Khatri) नेपाल स्थित Full Stack Developer और AI/ML Engineer हैं। संपर्क करें: ${CONTACT_INFO.email} या ${CONTACT_INFO.phoneDisplay}.`;
+  }
+  if (lang === "es") {
+    return `Sushan KC Khatri es desarrollador Full Stack e ingeniero de AI/ML en Nepal. Contáctalo en ${CONTACT_INFO.email} o ${CONTACT_INFO.phoneDisplay}.`;
+  }
+  if (lang === "fr") {
+    return `Sushan KC Khatri est développeur Full Stack et ingénieur AI/ML au Népal. Contact : ${CONTACT_INFO.email} ou ${CONTACT_INFO.phoneDisplay}.`;
+  }
 
   if (lang === "ne") {
     if (/नमस्ते|नमस्कार|हेलो|हाई|सञ्चै|कस्तो/.test(m)) {
