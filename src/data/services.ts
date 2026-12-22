@@ -11,6 +11,7 @@ export const services: Service[] = [
       "Responsive & mobile-first design",
       "Performance optimization",
     ],
+    timeline: "2–6 weeks · Fixed-scope",
     icon: FiCode,
   },
   {
@@ -22,6 +23,7 @@ export const services: Service[] = [
       "Data visualization dashboards",
       "Custom ML pipeline development",
     ],
+    timeline: "1–3 weeks · Project-based",
     icon: FiTrendingUp,
   },
   {
@@ -33,6 +35,7 @@ export const services: Service[] = [
       "API development (FastAPI/Node)",
       "Cloud deployment assistance",
     ],
+    timeline: "2–4 weeks · Fixed or retainer",
     icon: FiDatabase,
   },
   {
@@ -44,6 +47,7 @@ export const services: Service[] = [
       "Project-based learning",
       "Career guidance in tech",
     ],
+    timeline: "Flexible · Weekly 1-on-1",
     icon: FiMonitor,
   },
 ];

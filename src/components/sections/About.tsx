@@ -1,11 +1,9 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
-import { FiArrowRight, FiMaximize2 } from "react-icons/fi";
+import { FiArrowRight } from "react-icons/fi";
 import { FlipButton } from "@/components/ui/FlipButton";
-import { Lightbox } from "@/components/ui/Lightbox";
 import { journey } from "@/data/about";
 import { skills } from "@/data/skills";
-import { galleryPhotos, PRIMARY_PORTRAIT, type GalleryPhoto } from "@/data/photos";
+import { PRIMARY_PORTRAIT } from "@/data/photos";
 import { useProgressBar } from "@/hooks/useProgressBar";
 import { useCountUp } from "@/hooks/useCountUp";
 import { fadeUp } from "@/hooks/useTextReveal";
@@ -62,8 +60,6 @@ function ProcessBar({ step, title, label, pct }: { step: string; title: string; 
 }
 
 export function About() {
-  const [activePhoto, setActivePhoto] = useState<GalleryPhoto | null>(null);
-
   return (
     <section id="about" className="px-6 sm:px-8 py-20 sm:py-24 relative overflow-hidden">
       <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[var(--primary)]/3 blur-[120px] pointer-events-none" />
@@ -258,70 +254,7 @@ export function About() {
             </motion.div>
           </motion.div>
         </div>
-
-        <motion.div
-          className="mt-20"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          variants={fadeUp}
-        >
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
-            <div>
-              <span className="section-number">Gallery</span>
-              <h3 className="mt-2 text-2xl sm:text-3xl font-semibold">
-                More photos of <span className="text-[var(--primary)]">Sushan KC Khatri</span>
-              </h3>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {galleryPhotos.map((photo, i) => (
-              <motion.figure
-                key={photo.src}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06, duration: 0.45 }}
-                className="group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card-bg)]"
-              >
-                <button
-                  type="button"
-                  onClick={() => setActivePhoto(photo)}
-                  aria-label={`View larger photo: ${photo.alt}`}
-                  className="relative block w-full aspect-[4/5] overflow-hidden cursor-pointer text-left"
-                >
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    title={photo.title}
-                    width={photo.width}
-                    height={photo.height}
-                    loading="lazy"
-                    decoding="async"
-                    style={{ objectPosition: photo.objectPosition ?? "top" }}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80" />
-                  <span className="absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/55 text-white/85 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
-                    <FiMaximize2 size={12} />
-                  </span>
-                </button>
-                <figcaption className="absolute inset-x-0 bottom-0 px-3 py-2.5 pointer-events-none text-[11px] font-medium text-white/90 leading-snug">
-                  {photo.caption}
-                </figcaption>
-              </motion.figure>
-            ))}
-          </div>
-        </motion.div>
       </div>
-
-      <Lightbox
-        src={activePhoto?.src ?? ""}
-        alt={activePhoto?.alt ?? ""}
-        open={Boolean(activePhoto)}
-        onClose={() => setActivePhoto(null)}
-      />
     </section>
   );
 }

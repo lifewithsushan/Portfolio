@@ -64,24 +64,32 @@ export function Experience() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.4, duration: 0.5 }}
-          className="mt-10 flex"
+          className="mt-10 flex flex-wrap items-center gap-4"
         >
           <FlipButton
-            href="/Sushan-KC-Khatri-Resume.html"
+            href="/Sushan-KC-Khatri-Resume.pdf"
             download
             front={
               <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-6 py-3 text-sm font-medium text-[var(--text)]/85">
                 <FiDownload />
-                Resume
+                Download PDF
               </span>
             }
             back={
               <span className="inline-flex items-center gap-2 rounded-full border border-[var(--primary)]/30 px-6 py-3 text-sm font-medium text-[var(--primary)]">
                 <FiDownload />
-                Download CV
+                Save Resume
               </span>
             }
           />
+          <a
+            href="/Sushan-KC-Khatri-Resume.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-[var(--muted)] underline-offset-4 transition hover:text-[var(--primary)] hover:underline"
+          >
+            View web version
+          </a>
         </motion.div>
       </div>
     </section>

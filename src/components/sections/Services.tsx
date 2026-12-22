@@ -57,7 +57,12 @@ export function Services({ onSelectService }: ServicesProps) {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-5">
+                  {service.timeline && (
+                    <p className="mt-5 pt-3 border-t border-[var(--border)] text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--primary)]/85">
+                      {service.timeline}
+                    </p>
+                  )}
+                  <div className="mt-4">
                     <FlipButton
                       href="#contact"
                       onClick={() => onSelectService?.(service.title)}

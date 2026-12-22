@@ -1,5 +1,5 @@
 import { type KeyboardEvent, useState, useRef, useEffect } from "react";
-import { FiMessageSquare, FiSend, FiX } from "react-icons/fi";
+import { FiMessageSquare, FiRotateCcw, FiSend, FiX } from "react-icons/fi";
 import { CONTACT_INFO } from "@/data/contact";
 
 type Message = {
@@ -9,11 +9,18 @@ type Message = {
 
 const API_BASE = import.meta.env.VITE_API_URL || "/api";
 
+const INITIAL_MESSAGE: Message = {
+  from: "bot",
+  text: "Hey there! I manage everything about Sushan — skills, projects, experience, certifications, and contact. Ask in English, नेपाली, 日本語, or any language!",
+};
+
 const quickPrompts = [
   { label: "Skills", query: "What are his skills?" },
   { label: "Projects", query: "Tell me about his projects" },
   { label: "Experience", query: "What is his experience?" },
   { label: "Contact", query: "How can I contact him?" },
+  { label: "नेपाली", query: "नमस्ते, सुशनको सीप र प्रोजेक्टहरू के के छन्?" },
+  { label: "日本語", query: "こんにちは。スシャンについて教えてください。" },
 ];
 
 type ChatLang = "ne" | "ne-rom" | "ja" | "ko" | "zh" | "ar" | "hi" | "es" | "fr" | "en";
@@ -176,12 +183,27 @@ function TypingDots() {
 export function Chatbot() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
-  const [messages, setMessages] = useState<Message[]>([
-    { from: "bot", text: "Hey there! I manage everything about Sushan — skills, projects, experience, certifications, contact, and more. What would you like to know?" },
-  ]);
+  const [messages, setMessages] = useState<Message[]>([INITIAL_MESSAGE]);
   const [loading, setLoading] = useState(false);
+  const [showWakeHint, setShowWakeHint] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!loading) {
+      setShowWakeHint(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setShowWakeHint(true), 4000);
+    return () => window.clearTimeout(timer);
+  }, [loading]);
+
+  const clearChat = () => {
+    setMessages([INITIAL_MESSAGE]);
+    setInput("");
+    setShowWakeHint(false);
+    inputRef.current?.focus();
+  };
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -234,16 +256,30 @@ export function Chatbot() {
           <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-4">
             <div>
               <p className="text-[11px] uppercase tracking-widest text-[var(--primary)]">AI Assistant</p>
-              <p className="mt-1 text-sm font-medium text-[var(--text)]">Ask about Sushan</p>
+              <p className="mt-1 text-sm font-medium text-[var(--text)]">Ask in any language</p>
             </div>
-            <button
-              type="button"
-              aria-label="Close chat"
-              onClick={() => setOpen(false)}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition hover:border-[var(--primary)]/30 hover:text-[var(--text)]"
-            >
-              <FiX size={14} />
-            </button>
+            <div className="flex items-center gap-2">
+              {messages.length > 1 && (
+                <button
+                  type="button"
+                  aria-label="Clear chat"
+                  title="Clear chat"
+                  onClick={clearChat}
+                  disabled={loading}
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition hover:border-[var(--primary)]/30 hover:text-[var(--primary)] disabled:opacity-40"
+                >
+                  <FiRotateCcw size={13} />
+                </button>
+              )}
+              <button
+                type="button"
+                aria-label="Close chat"
+                onClick={() => setOpen(false)}
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition hover:border-[var(--primary)]/30 hover:text-[var(--text)]"
+              >
+                <FiX size={14} />
+              </button>
+            </div>
           </div>
 
           <div className="max-h-[min(320px,50dvh)] space-y-3 overflow-y-auto px-5 py-4">
@@ -274,8 +310,13 @@ export function Chatbot() {
               </div>
             )}
             {loading && (
-              <div className="max-w-[88%] rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-3 text-sm text-[var(--text)]/80">
+              <div className="max-w-[88%] space-y-1.5 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-3 text-sm text-[var(--text)]/80">
                 <TypingDots />
+                {showWakeHint && (
+                  <p className="text-[11px] leading-snug text-[var(--muted)]">
+                    Waking up AI server&hellip; first reply after idle time may take ~30&ndash;50s.
+                  </p>
+                )}
               </div>
             )}
             <div ref={bottomRef} />

@@ -4,17 +4,18 @@
 
 ## Links
 - Portfolio: https://sushankckhatri.com.np/
-- Resume: https://sushankckhatri.com.np/Sushan-KC-Khatri-Resume.html
+- Resume (HTML): https://sushankckhatri.com.np/Sushan-KC-Khatri-Resume.html
+- Resume (PDF): https://sushankckhatri.com.np/Sushan-KC-Khatri-Resume.pdf
 - GitHub: https://github.com/lifewithsushan
 - LinkedIn: https://www.linkedin.com/in/sushan-kc-khatri-93948a2b8
 
 ## Skills
-- Languages: Python, JavaScript
+- Languages: Python, JavaScript, TypeScript
 - Frontend & UI: React, Tailwind CSS
 - Backend & APIs: FastAPI, REST API, JWT Authentication
 - Databases: PostgreSQL, MySQL
 - Data & AI/ML: Pandas, NumPy, Matplotlib, Data Visualization, Machine Learning
-- DevOps & Systems: Git, Linux, Docker
+- DevOps & Systems: Git, GitHub Actions, Linux, Docker
 
 ## Featured Projects
 - EV Impact on Air Quality — Kathmandu 2024: Cleaned 10,000+ air quality records and correlated EV adoption with PM2.5 readings, identifying a 6.8% PM2.5 reduction in EV-adopted zones.

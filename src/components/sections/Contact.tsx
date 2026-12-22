@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiArrowRight, FiCheck, FiCopy, FiMail, FiSend } from "react-icons/fi";
+import { FiArrowRight, FiCalendar, FiCheck, FiCopy, FiMail, FiSend } from "react-icons/fi";
 import type { FormData, FormStatus } from "@/types";
 import {
   buildMailtoUrl,
@@ -38,6 +38,16 @@ export function Contact({
   onFieldChange,
 }: ContactProps) {
   const [copiedLabel, setCopiedLabel] = useState<string | null>(null);
+  const [showWakeHint, setShowWakeHint] = useState(false);
+
+  useEffect(() => {
+    if (formStatus !== "sending") {
+      setShowWakeHint(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setShowWakeHint(true), 4000);
+    return () => window.clearTimeout(timer);
+  }, [formStatus]);
 
   const copyValue = async (label: string, text: string) => {
     try {
@@ -52,6 +62,11 @@ export function Contact({
   const mailtoInquiryUrl = buildMailtoUrl(
     formData.name.trim() ? `Portfolio inquiry from ${formData.name.trim()}` : "Portfolio Inquiry",
     buildInquiryText(formData)
+  );
+  // Swap this URL for your Cal.com / Calendly link whenever ready.
+  const discoveryCallUrl = buildMailtoUrl(
+    "15-Min Discovery Call",
+    "Hi Sushan,\n\nI'd like to schedule a quick 15-minute discovery call.\n\nPreferred day/time:\nTopic:"
   );
 
   const primaryCards = contactCards.filter((c) => ["Email", "Phone", "Location"].includes(c.label));
@@ -228,9 +243,18 @@ export function Contact({
                 className="w-full rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-5 py-4 text-[15px] text-[var(--text)] outline-none transition placeholder:text-[var(--text)]/40 focus:border-[var(--primary)]/50 focus:ring-1 focus:ring-[var(--primary)]/30 resize-none"
               />
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <p className="text-sm text-[var(--text)]/55">
-                  I&rsquo;ll respond within 24h
-                </p>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <p className="text-sm text-[var(--text)]/55">
+                    I&rsquo;ll respond within 24h
+                  </p>
+                  <a
+                    href={discoveryCallUrl}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--primary)]/25 bg-[var(--primary)]/8 px-3 py-1 text-xs font-medium text-[var(--primary)] transition hover:border-[var(--primary)]/50 hover:bg-[var(--primary)]/15"
+                  >
+                    <FiCalendar size={12} />
+                    Request a 15-min call
+                  </a>
+                </div>
                 <FlipButton
                   type="submit"
                   disabled={formStatus === "sending"}
@@ -248,6 +272,20 @@ export function Contact({
                   }
                 />
               </div>
+              <AnimatePresence>
+                {showWakeHint && (
+                  <motion.p
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    role="status"
+                    aria-live="polite"
+                    className="text-xs text-[var(--muted)]"
+                  >
+                    Waking up mail server&hellip; the first request after idle time can take 30&ndash;50 seconds. Please keep this tab open.
+                  </motion.p>
+                )}
+              </AnimatePresence>
             </form>
 
             <AnimatePresence>

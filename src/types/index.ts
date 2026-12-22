@@ -121,6 +121,7 @@ export type Service = {
   title: string;
   description: string;
   features: string[];
+  timeline?: string;
   icon: IconType;
 };
 

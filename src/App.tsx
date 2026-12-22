@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Navbar } from "@/components/ui/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
@@ -19,11 +19,17 @@ import { SectionDivider } from "@/components/ui/SectionDivider";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { ShareButton } from "@/components/ui/ShareButton";
 import { GitHubStats } from "@/components/ui/GitHubStats";
-import { ThreeBackground } from "@/components/ui/ThreeBackground";
 import { useForm } from "@/hooks/useForm";
+
+const LazyThreeBackground = lazy(() =>
+  import("@/components/ui/ThreeBackground").then((m) => ({
+    default: m.ThreeBackground,
+  }))
+);
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mount3D, setMount3D] = useState(false);
   const {
     formData,
     formStatus,
@@ -33,6 +39,14 @@ export default function App() {
     updateField,
     prefillInquiry,
   } = useForm();
+
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    const timer = window.setTimeout(() => setMount3D(true), 250);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <div className="relative min-h-screen overflow-x-hidden">
@@ -95,7 +109,11 @@ export default function App() {
         />
       </main>
 
-      <ThreeBackground />
+      {mount3D && (
+        <Suspense fallback={null}>
+          <LazyThreeBackground />
+        </Suspense>
+      )}
       <ScrollProgress />
       <div className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-50 flex items-center gap-2.5">
         <BackToTop />

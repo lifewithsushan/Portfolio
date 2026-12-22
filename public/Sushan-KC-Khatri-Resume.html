@@ -12,11 +12,13 @@
   <meta property="og:description" content="Experience, skills, education, and projects from Full Stack Developer and AI/ML Engineer Sushan KC Khatri." />
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://sushankckhatri.com.np/Sushan-KC-Khatri-Resume.html" />
-  <meta property="og:image" content="https://sushankckhatri.com.np/sushan-kc-khatri.jpg" />
+  <meta property="og:image" content="https://sushankckhatri.com.np/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Sushan KC Khatri — Resume" />
   <meta name="twitter:description" content="Resume of Sushan KC Khatri — Full Stack Developer &amp; AI/ML Engineer in Nepal." />
-  <meta name="twitter:image" content="https://sushankckhatri.com.np/sushan-kc-khatri.jpg" />
+  <meta name="twitter:image" content="https://sushankckhatri.com.np/og-image.png" />
   <title>Sushan KC Khatri Resume | Full Stack Developer &amp; AI/ML Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -204,15 +206,29 @@
     }
     .certs li, .achievements li {
       font-size: 0.82rem;
-      color: rgba(255,255,255,0.6);
+      color: rgba(255,255,255,0.68);
       list-style: none;
-      padding: 8px 12px;
+      padding: 8px 12px 8px 26px;
       border-radius: 8px;
       background: rgba(255,255,255,0.02);
-      border: 1px solid rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      position: relative;
     }
-    .certs li::before { content: "\1F4DC "; margin-right: 4px; }
-    .achievements li::before { content: "\2728 "; margin-right: 4px; }
+    .certs li::before, .achievements li::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      background: #d4a853;
+    }
+    .achievements li::before {
+      border-radius: 1px;
+      transform: translateY(-50%) rotate(45deg);
+    }
     .btn-download {
       display: inline-flex;
       align-items: center;
@@ -229,19 +245,41 @@
       cursor: pointer;
     }
     .btn-download:hover { opacity: 0.85; }
+    @page {
+      size: A4;
+      margin: 10mm 12mm;
+    }
     @media print {
-      body { background: #fff; color: #111; padding: 0; }
-      .page { background: #fff; border: none; padding: 32px; border-radius: 0; }
-      .header-left h1 span { color: #b8943a; }
-      .section-title { color: #b8943a; border-bottom-color: rgba(0,0,0,0.1); }
-      .skill-group .tags span { background: rgba(0,0,0,0.04); border-color: rgba(0,0,0,0.08); color: #333; }
-      .project .tech span { background: rgba(0,0,0,0.04); color: #b8943a; border-color: rgba(0,0,0,0.08); }
-      .project p, .summary, .exp-right ul li, .certs li, .achievements li { color: #555; }
-      .header-right { color: #888; }
-      .header-right a { color: #b8943a; }
+      body { background: #fff; color: #111; padding: 0; font-size: 11px; line-height: 1.42; }
+      .page { background: #fff; border: none; padding: 0; border-radius: 0; max-width: 100%; }
+      .header { padding-bottom: 12px; gap: 12px; border-bottom-color: rgba(184,148,58,0.35); }
+      .header-left h1 { font-size: 24px; color: #111; }
+      .header-left h1 span { color: #9c7520; }
+      .header-left .tagline { color: #444; font-size: 12px; margin-top: 3px; }
+      .header-right { color: #555; font-size: 10.5px; line-height: 1.5; }
+      .header-right a { color: #9c7520; }
+      .section { margin-top: 13px; break-inside: avoid; }
+      .section-title { color: #9c7520; font-size: 10px; border-bottom-color: rgba(0,0,0,0.12); padding-bottom: 4px; margin-bottom: 8px; }
+      .summary { color: #333; font-size: 10.5px; line-height: 1.5; }
+      .skills-grid { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+      .skill-group h4 { color: #555; font-size: 9px; margin-bottom: 4px; }
+      .skill-group .tags { gap: 3px; }
+      .skill-group .tags span { background: #f6f4ee; border-color: rgba(156,117,32,0.22); color: #222; font-size: 9.2px; padding: 1.5px 6px; }
+      .project { padding: 7px 0; border-bottom-color: rgba(0,0,0,0.08); break-inside: avoid; }
+      .project h3 { color: #111; font-size: 11px; }
+      .project .tech { margin: 3px 0 2px; gap: 3px; }
+      .project .tech span { background: #f6f4ee; color: #8c6718; border-color: rgba(156,117,32,0.2); font-size: 8.8px; padding: 1px 5px; }
+      .project p { color: #333; font-size: 9.8px; line-height: 1.42; }
+      .exp-item { padding: 6px 0; gap: 10px; grid-template-columns: 1fr 3fr; border-bottom-color: rgba(0,0,0,0.08); break-inside: avoid; }
+      .exp-left .period { color: #9c7520; font-size: 10px; }
+      .exp-left .company { color: #555; font-size: 9.8px; }
+      .exp-right h3 { color: #111; font-size: 11px; }
+      .exp-right ul li { color: #333; font-size: 9.8px; line-height: 1.42; padding-left: 11px; }
+      .exp-right ul li::before { background: #9c7520; top: 6px; width: 3.5px; height: 3.5px; }
+      .certs, .achievements { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .certs li, .achievements li { color: #222; background: #f9f8f5; border-color: rgba(0,0,0,0.08); font-size: 9.5px; padding: 6px 8px 6px 20px; }
+      .certs li::before, .achievements li::before { left: 8px; width: 5px; height: 5px; background: #9c7520; }
       .btn-download { display: none; }
-      .exp-left .period { color: #b8943a; }
-      .exp-right ul li::before { background: #b8943a; }
     }
   </style>
 </head>
@@ -397,9 +435,9 @@
       <a class="btn-download" style="background: transparent; color: #f5f5f0; border: 1px solid rgba(255,255,255,0.16);" href="https://sushankckhatri.com.np/">
         &larr; Back to Portfolio
       </a>
-      <a class="btn-download" href="/Sushan-KC-Khatri-Resume.html" download="Sushan-KC-Khatri-Resume.html">
+      <a class="btn-download" href="/Sushan-KC-Khatri-Resume.pdf" download="Sushan-KC-Khatri-Resume.pdf">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download Resume
+        Download PDF Resume
       </a>
       <button type="button" class="btn-download" style="background: transparent; color: #d4a853; border: 1px solid rgba(212,168,83,0.4);" onclick="window.print()">
         Print / Save PDF

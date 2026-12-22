@@ -100,12 +100,12 @@ export function Hero() {
                 LinkedIn
               </a>
               <a
-                href="/Sushan-KC-Khatri-Resume.html"
-                download
+                href="/Sushan-KC-Khatri-Resume.pdf"
+                download="Sushan-KC-Khatri-Resume.pdf"
                 className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3.5 py-1.5 text-[11px] font-medium text-[var(--muted)] hover:text-[var(--primary)] hover:border-[var(--primary)]/35 transition"
               >
                 <FiDownload size={12} />
-                Resume
+                Resume PDF
               </a>
             </motion.div>
 

@@ -4,12 +4,14 @@ import {
   SiFastapi,
   SiReact,
   SiJavascript,
+  SiTypescript,
   SiTailwindcss,
   SiPostgresql,
   SiMysql,
   SiPandas,
   SiNumpy,
   SiGit,
+  SiGithubactions,
   SiLinux,
   SiDocker,
   SiScikitlearn,
@@ -23,6 +25,7 @@ export const skills: (Skill & {
 })[] = [
   { name: "Python", level: 95, category: "Languages", icon: SiPython, color: "#3776AB" },
   { name: "JavaScript", level: 91, category: "Languages", icon: SiJavascript, color: "#F7DF1E" },
+  { name: "TypeScript", level: 88, category: "Languages", icon: SiTypescript, color: "#3178C6" },
   { name: "React", level: 92, category: "Frontend & UI", icon: SiReact, color: "#61DAFB" },
   { name: "Tailwind CSS", level: 94, category: "Frontend & UI", icon: SiTailwindcss, color: "#06B6D4" },
   { name: "FastAPI", level: 90, category: "Backend & APIs", icon: SiFastapi, color: "#009688" },
@@ -36,12 +39,14 @@ export const skills: (Skill & {
   { name: "Matplotlib", level: 86, category: "Data & AI/ML", icon: FiBarChart2, color: "#4F9CD9" },
   { name: "Machine Learning", level: 78, category: "Data & AI/ML", icon: SiScikitlearn, color: "#F7931E" },
   { name: "Git", level: 89, category: "DevOps & Systems", icon: SiGit, color: "#F05032" },
+  { name: "GitHub Actions", level: 82, category: "DevOps & Systems", icon: SiGithubactions, color: "#2088FF" },
   { name: "Linux", level: 80, category: "DevOps & Systems", icon: SiLinux, color: "#FCC624" },
   { name: "Docker", level: 76, category: "DevOps & Systems", icon: SiDocker, color: "#2496ED" },
 ];
 
 export const orbitTech = [
   "React",
+  "TypeScript",
   "FastAPI",
   "Python",
   "Pandas",
