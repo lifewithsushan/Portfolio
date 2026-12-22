@@ -75,7 +75,7 @@ export function Footer() {
           </motion.div>
 
           <motion.div variants={staggerItem}>
-            <h4 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">Navigation</h4>
+            <h3 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">Navigation</h3>
             <div className="mt-5 grid gap-3">
               {["About", "Skills", "Projects", "Experience", "Contact"].map((item) => (
                 <a
@@ -90,7 +90,7 @@ export function Footer() {
           </motion.div>
 
           <motion.div variants={staggerItem}>
-            <h4 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">Contact</h4>
+            <h3 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">Contact</h3>
             <div className="mt-5 space-y-3 text-[15px] text-[var(--muted)]">
               <p>{CONTACT_INFO.location}</p>
               <p>

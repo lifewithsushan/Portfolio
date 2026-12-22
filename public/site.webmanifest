@@ -1,0 +1,17 @@
+{
+  "name": "Sushan KC Khatri — Portfolio",
+  "short_name": "Sushan KC",
+  "description": "Full Stack Developer & AI/ML Engineer in Lalitpur, Nepal.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/photo.jpeg",
+      "sizes": "1086x1448",
+      "type": "image/jpeg"
+    }
+  ]
+}
