@@ -52,7 +52,7 @@ export function Hero() {
       <motion.div className="absolute inset-0 z-0" style={{ y: bgY }}>
         <div
           className="h-[130%] w-full bg-cover bg-center"
-          style={{ backgroundImage: "url(/photo.jpeg)" }}
+          style={{ backgroundImage: "url(/sushan-kc-khatri.jpg)" }}
         />
       </motion.div>
       <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[var(--bg)]/95 via-[var(--bg)]/80 to-[var(--bg)]/40" />

@@ -9,8 +9,34 @@
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://sushankckhatri.com.np/photo.jpeg</image:loc>
+      <image:loc>https://sushankckhatri.com.np/sushan-kc-khatri.jpg</image:loc>
       <image:title>Sushan KC Khatri — Full Stack Developer &amp; AI/ML Engineer</image:title>
+      <image:caption>Studio portrait of Sushan KC Khatri, Full Stack Developer and AI/ML Engineer in Nepal</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://sushankckhatri.com.np/sushan-kc-khatri-speaker-developer-nepal.jpg</image:loc>
+      <image:title>Sushan KC Khatri — Speaker &amp; Developer</image:title>
+      <image:caption>Sushan KC Khatri presenting in a black suit as a Full Stack Developer and Python Instructor</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://sushankckhatri.com.np/sushan-kc-khatri-traditional-attire-nepal.jpg</image:loc>
+      <image:title>Sushan KC Khatri — Traditional Attire</image:title>
+      <image:caption>Sushan KC Khatri in traditional Nepali attire wearing a marigold garland</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://sushankckhatri.com.np/sushan-kc-khatri-portrait.jpg</image:loc>
+      <image:title>Sushan KC Khatri — Portrait</image:title>
+      <image:caption>Sushan KC Khatri outdoor portrait giving a thumbs-up</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://sushankckhatri.com.np/sushan-kc-khatri-full-stack-developer.jpg</image:loc>
+      <image:title>Sushan KC Khatri — Full Stack Developer</image:title>
+      <image:caption>Sushan KC Khatri full-body outdoor photo wearing black polo and jeans</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://sushankckhatri.com.np/sushan-kc-khatri-software-engineer-nepal.jpg</image:loc>
+      <image:title>Sushan KC Khatri — Software Engineer</image:title>
+      <image:caption>Sushan KC Khatri in formal white shirt and black trousers outdoors</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://sushankckhatri.com.np/car.webp</image:loc>

@@ -54,7 +54,7 @@ export default function App() {
         <div className="relative">
           <div
             className="absolute inset-0 bg-cover bg-center opacity-[0.04] pointer-events-none"
-            style={{ backgroundImage: "url(/photo.jpeg)", backgroundAttachment: "fixed" }}
+            style={{ backgroundImage: "url(/sushan-kc-khatri.jpg)", backgroundAttachment: "fixed" }}
           />
           <SectionDivider />
         </div>
